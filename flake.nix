@@ -18,7 +18,6 @@
             bash
             jdk21
             gradle
-            rpm
             git
             docker
             docker-compose
