@@ -1,0 +1,6 @@
+use flake
+
+export DB_ADMIN_USER=library_user
+export DB_ADMIN_PASSWORD=secret
+export DB_APP_USER=library_user
+export DB_APP_PASSWORD=secret_app_local
