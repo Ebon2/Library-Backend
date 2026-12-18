@@ -8,7 +8,6 @@ import com.rojas.library.shopping.infrastructure.persistence.entity.CartItemEnti
 import lombok.RequiredArgsConstructor;
 import org.jetbrains.annotations.Contract;
 import org.jetbrains.annotations.Unmodifiable;
-import org.jspecify.annotations.NonNull;
 import org.springframework.stereotype.Repository;
 
 import java.util.*;
@@ -58,7 +57,7 @@ public class CartRepositoryImpl implements CartRepository {
     }
 
     @Override
-    public @NonNull @Unmodifiable List<UUID> getUserIdsByBookId(UUID bookId) {
+    public @Unmodifiable List<UUID> getUserIdsByBookId(UUID bookId) {
         return jpaCartRepository
                 .findUserIdsByBookId(bookId);
     }
@@ -82,7 +81,7 @@ public class CartRepositoryImpl implements CartRepository {
         );
     }
     @Contract("_ -> new")
-    private ShoppingItem toDomain(@NonNull CartItemEntity entity) {
+    private ShoppingItem toDomain(CartItemEntity entity) {
         return new ShoppingItem(
                 this.toDomain(entity.getBookId(), entity.getBook()),
                 entity.getQuantity()

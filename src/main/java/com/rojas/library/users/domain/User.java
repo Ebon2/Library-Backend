@@ -2,8 +2,9 @@ package com.rojas.library.users.domain;
 
 import lombok.AllArgsConstructor;
 import lombok.Getter;
-import lombok.NonNull;
 import lombok.Setter;
+import org.jetbrains.annotations.Contract;
+import org.jspecify.annotations.NonNull;
 
 import java.util.UUID;
 
@@ -14,17 +15,13 @@ import java.util.UUID;
 @AllArgsConstructor
 public class User {
 
-    @NonNull
     private UUID id;
 
-    @NonNull
     private final  String userName;
 
-    @NonNull
     private final String email;
 
     @Setter
-    @NonNull
     private String pw;
 
     private boolean isAdmin;
@@ -58,22 +55,12 @@ public class User {
      * @param pwd password
      * @return  a new user
      */
+    @Contract("_, _, _ -> new")
     public static User newUser(
             String userName,
             String email,
             String pwd
     ) {
         return new User(UUID.randomUUID(), userName, email, pwd, false);
-    }
-
-    @Override
-    public String toString() {
-        return "User{" +
-                "id=" + id +
-                ", userName='" + userName + '\'' +
-                ", email='" + email + '\'' +
-                ", pw='" + pw + '\'' +
-                ", isAdmin=" + isAdmin +
-                '}';
     }
 }

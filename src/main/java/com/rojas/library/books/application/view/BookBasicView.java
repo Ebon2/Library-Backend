@@ -1,7 +1,6 @@
 package com.rojas.library.books.application.view;
 
 import io.swagger.v3.oas.annotations.media.Schema;
-import lombok.NonNull;
 
 import java.util.UUID;
 
@@ -13,20 +12,20 @@ public record BookBasicView(
                 format = "uuid",
                 requiredMode = Schema.RequiredMode.REQUIRED
         )
-        @NonNull UUID id,
+        UUID id,
 
         @Schema(
                 description = "Title of the book",
                 example = "Clean Architecture",
                 requiredMode = Schema.RequiredMode.REQUIRED
         )
-        @NonNull String title,
+        String title,
 
         @Schema(
                 description = "Full name of the book's author",
                 example = "Robert C. Martin",
                 requiredMode = Schema.RequiredMode.REQUIRED
         )
-        @NonNull String author
+        String author
 ) {
 }

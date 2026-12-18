@@ -16,24 +16,22 @@ public final class DigitalBook extends Book{
     private float sizeMB;
 
     @Setter
-    @NonNull
     private DigitalBookType type;
 
     @Setter
-    @NonNull
     private String typography;
 
     public DigitalBook(
-            @NonNull UUID id,
-            @NonNull String title,
-            @NonNull String author,
-            @NonNull LocalDate publicationDate,
-            @NonNull BigDecimal price,
+            UUID id,
+            String title,
+            String author,
+            LocalDate publicationDate,
+            BigDecimal price,
             int totalCount,
             int activeLoans,
             float sizeMB,
-            @NonNull DigitalBookType type,
-            @NonNull String typography
+            DigitalBookType type,
+            String typography
     ) {
         super(
                 id,
@@ -50,14 +48,14 @@ public final class DigitalBook extends Book{
     }
 
     public static Book newBook(
-            @NonNull String title,
-            @NonNull String author,
-            @NonNull LocalDate publicationDate,
-            @NonNull BigDecimal price,
+            String title,
+            String author,
+            LocalDate publicationDate,
+            BigDecimal price,
             int totalAccount,
             float sizeMB,
-            @NonNull DigitalBookType type,
-            @NonNull String typography
+            DigitalBookType type,
+            String typography
     ) {
         return new DigitalBook(
                 UUID.randomUUID(),

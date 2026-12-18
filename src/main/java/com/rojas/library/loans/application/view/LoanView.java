@@ -2,7 +2,6 @@ package com.rojas.library.loans.application.view;
 
 import com.rojas.library.loans.domain.LoanState;
 import io.swagger.v3.oas.annotations.media.Schema;
-import lombok.NonNull;
 
 import java.time.LocalDate;
 import java.util.UUID;
@@ -15,27 +14,27 @@ public record LoanView(
                 format = "uuid",
                 requiredMode = Schema.RequiredMode.REQUIRED
         )
-        @NonNull UUID id,
+        UUID id,
 
         @Schema(
                 description = "Username of the member who borrowed the book",
                 example = "jrojas_dev",
                 requiredMode = Schema.RequiredMode.REQUIRED
         )
-        @NonNull String userName,
+        String userName,
 
         @Schema(
                 description = "Title of the borrowed book",
                 example = "Clean Architecture",
                 requiredMode = Schema.RequiredMode.REQUIRED
         )
-        @NonNull String bookTitle,
+        String bookTitle,
 
         @Schema(
                 description = "Current status of the loan",
                 requiredMode = Schema.RequiredMode.REQUIRED
         )
-        @NonNull LoanState state,
+        LoanState state,
 
         @Schema(
                 description = "Date when the loan was registered",
@@ -43,5 +42,5 @@ public record LoanView(
                 format = "date",
                 requiredMode = Schema.RequiredMode.REQUIRED
         )
-        @NonNull LocalDate creationDate
+        LocalDate creationDate
 ) {}

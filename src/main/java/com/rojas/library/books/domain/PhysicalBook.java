@@ -1,7 +1,6 @@
 package com.rojas.library.books.domain;
 
 import lombok.Getter;
-import lombok.NonNull;
 import lombok.Setter;
 import lombok.experimental.SuperBuilder;
 
@@ -13,26 +12,24 @@ import java.util.UUID;
 @SuperBuilder(toBuilder = true)
 public final class PhysicalBook extends Book{
     @Setter
-    @NonNull
     private PasteType pasteType;
 
     private int pages;
 
     @Setter
-    @NonNull
     private String dedicatory;
 
     public PhysicalBook(
-            @NonNull UUID id,
-            @NonNull String title,
-            @NonNull String author,
-            @NonNull LocalDate publicationDate,
-            @NonNull BigDecimal price,
+            UUID id,
+            String title,
+            String author,
+            LocalDate publicationDate,
+            BigDecimal price,
             int totalCount,
             int activeLoans,
-            @NonNull PasteType pasteType,
+            PasteType pasteType,
             int pages,
-            @NonNull String dedicatory
+            String dedicatory
     ) {
         super(
                 id,
@@ -49,14 +46,14 @@ public final class PhysicalBook extends Book{
     }
 
     public static Book newBook(
-            @NonNull String title,
-            @NonNull String author,
-            @NonNull LocalDate publicationDate,
-            @NonNull BigDecimal price,
+            String title,
+            String author,
+            LocalDate publicationDate,
+            BigDecimal price,
             int totalAccount,
-            @NonNull PasteType pasteType,
+            PasteType pasteType,
             int pages,
-            @NonNull String dedicatory
+            String dedicatory
     ) {
         return new PhysicalBook(
                 UUID.randomUUID(),

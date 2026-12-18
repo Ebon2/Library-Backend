@@ -4,7 +4,6 @@ import com.rojas.library.shared.infrastructure.security.CustomUserDetails;
 import com.rojas.library.users.application.port.out.UserRepository;
 import com.rojas.library.users.domain.User;
 import lombok.AllArgsConstructor;
-import org.jspecify.annotations.NonNull;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
@@ -19,8 +18,7 @@ public class CustomUserDetailsService implements UserDetailsService {
     private final UserRepository userRepository;
 
     @Override
-    @NonNull
-    public UserDetails loadUserByUsername(@NonNull String username) throws UsernameNotFoundException {
+    public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
         // Busca en tu BD usando tu repositorio
         User user = userRepository.findByName(username) // O findByUserName según tu lógica
                 .orElseThrow(() -> new UsernameNotFoundException("Usuario no encontrado: " + username));

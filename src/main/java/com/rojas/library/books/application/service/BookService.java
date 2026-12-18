@@ -11,7 +11,6 @@ import com.rojas.library.books.domain.Book;
 import com.rojas.library.books.domain.DigitalBook;
 import com.rojas.library.books.domain.PhysicalBook;
 import lombok.AllArgsConstructor;
-import lombok.NonNull;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -30,7 +29,7 @@ public class BookService implements BookUseCase {
     private final BookRepository bookRepository;
 
     @Override
-    public BookView findById(@NonNull UUID id) {
+    public BookView findById(UUID id) {
         return bookRepository
                 .findById(id)
                 .map(this::toView)
@@ -38,7 +37,7 @@ public class BookService implements BookUseCase {
     }
 
     @Override
-    public List<BookBasicView> findByTitleAndType(@NonNull String title, @NonNull List<String> types) {
+    public List<BookBasicView> findByTitleAndType(String title, List<String> types) {
         types.forEach(type -> {
             if (!VALID_TYPES.contains(type.toUpperCase()))
                 throw new InvalidTypeException(type);
@@ -52,7 +51,7 @@ public class BookService implements BookUseCase {
     }
 
     @Override
-    public List<BookBasicView> findByTitle(@NonNull String title) {
+    public List<BookBasicView> findByTitle(String title) {
         return bookRepository
                 .findByTitle(title)
                 .stream()

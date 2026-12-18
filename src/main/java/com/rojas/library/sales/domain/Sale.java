@@ -3,7 +3,6 @@ package com.rojas.library.sales.domain;
 import com.rojas.library.sales.domain.cart.Cart;
 import com.rojas.library.sales.domain.cart.CartItem;
 import lombok.Getter;
-import lombok.NonNull;
 
 import java.math.BigDecimal;
 import java.time.Instant;
@@ -13,23 +12,23 @@ import java.util.UUID;
 
 @Getter
 public final class Sale {
-    private final @NonNull UUID id;
-    private final @NonNull UUID userId;
-    private final @NonNull Set<CartItem> items;
-    private final @NonNull BigDecimal total;
-    private final @NonNull Currency currency;
-    private final @NonNull Instant timestamp;
+    private final UUID id;
+    private final UUID userId;
+    private final Set<CartItem> items;
+    private final BigDecimal total;
+    private final Currency currency;
+    private final Instant timestamp;
     private SaleStatus status;
     private String externalTransactionId;
 
     public Sale(
-            @NonNull UUID id,
-            @NonNull UUID userId,
-            @NonNull Set<CartItem> items,
-            @NonNull BigDecimal total,
-            @NonNull Currency currency,
-            @NonNull Instant timestamp,
-            @NonNull SaleStatus status,
+            UUID id,
+            UUID userId,
+            Set<CartItem> items,
+            BigDecimal total,
+            Currency currency,
+            Instant timestamp,
+            SaleStatus status,
             String externalTransactionId
     ) {
         if (items.isEmpty()) {
@@ -46,9 +45,9 @@ public final class Sale {
     }
 
     public static Sale newSell(
-            @NonNull UUID userId,
-            @NonNull Cart cart,
-            @NonNull Currency currency
+            UUID userId,
+            Cart cart,
+            Currency currency
     ) {
         BigDecimal calculatedTotal = cart.getTotalPrice();
 
@@ -64,7 +63,7 @@ public final class Sale {
         );
     }
 
-    public void markAsPaid(@NonNull String transactionId) {
+    public void markAsPaid(String transactionId) {
         if (this.status == SaleStatus.PAID)
             throw new IllegalStateException("Sale is already paid");
 

@@ -1,7 +1,6 @@
 package com.rojas.library.books.domain.events;
 
 import com.rojas.library.shared.event.AuditEvent;
-import lombok.NonNull;
 import org.jspecify.annotations.Nullable;
 import org.springframework.modulith.NamedInterface;
 

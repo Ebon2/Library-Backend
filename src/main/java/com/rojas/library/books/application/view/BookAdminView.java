@@ -1,7 +1,6 @@
 package com.rojas.library.books.application.view;
 
 import io.swagger.v3.oas.annotations.media.Schema;
-import lombok.NonNull;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
@@ -15,21 +14,21 @@ public record BookAdminView(
                 format = "uuid",
                 requiredMode = Schema.RequiredMode.REQUIRED
         )
-        @NonNull UUID id,
+        UUID id,
 
         @Schema(
                 description = "Title of the book",
                 example = "Clean Architecture",
                 requiredMode = Schema.RequiredMode.REQUIRED
         )
-        @NonNull String title,
+        String title,
 
         @Schema(
                 description = "Full name of the book's author",
                 example = "Robert C. Martin",
                 requiredMode = Schema.RequiredMode.REQUIRED
         )
-        @NonNull String author,
+        String author,
 
         @Schema(
                 description = "Original publication date of the book",
@@ -37,7 +36,7 @@ public record BookAdminView(
                 format = "date",
                 requiredMode = Schema.RequiredMode.REQUIRED
         )
-        @NonNull LocalDate publicationDate,
+        LocalDate publicationDate,
 
         @Schema(
                 description = "Total number of copies registered in the library inventory",
@@ -51,7 +50,6 @@ public record BookAdminView(
                 description = "Pice to sell the book",
                 requiredMode = Schema.RequiredMode.REQUIRED
         )
-        @NonNull
         BigDecimal price,
 
         @Schema(

@@ -4,7 +4,6 @@ import com.rojas.library.sales.application.port.in.SaleBackendUseCase;
 import com.rojas.library.sales.application.port.out.PayRoll;
 import com.rojas.library.sales.application.port.out.SaleRepository;
 import com.rojas.library.sales.domain.events.SaleEvents;
-import lombok.NonNull;
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.stereotype.Service;
@@ -24,11 +23,11 @@ public class SaleBackendService implements SaleBackendUseCase {
 
     public void handlePayment(
             UUID idempotencyKey,
-            @NonNull UUID id,
+            UUID id,
             UUID userId,
             String paymentMethodId,
-            @NonNull BigDecimal total,
-            @NonNull Currency currency
+            BigDecimal total,
+            Currency currency
     ) {
         var result = payRoll.pay(
                 idempotencyKey,

@@ -2,20 +2,17 @@ package com.rojas.library.shopping.domain;
 
 import com.rojas.library.shopping.domain.book.Book;
 import lombok.Getter;
-import lombok.NonNull;
 
 import java.util.*;
 import java.util.stream.Collectors;
 
 public class ShoppingCart {
     @Getter
-    @NonNull
     private final UUID userId;
 
-    @NonNull
     private final Map<UUID, ShoppingItem> products;
 
-    public ShoppingCart(@NonNull UUID userId, @NonNull Set<ShoppingItem> products) {
+    public ShoppingCart(UUID userId, Set<ShoppingItem> products) {
         this.userId = userId;
         this.products = products.stream()
                 .collect(Collectors.toMap(
@@ -27,7 +24,7 @@ public class ShoppingCart {
     }
 
     public static ShoppingCart newShoppingCar(
-            @NonNull UUID userId
+            UUID userId
     ) {
         return new ShoppingCart(userId, new HashSet<>());
     }
@@ -43,7 +40,7 @@ public class ShoppingCart {
         ));
     }
 
-    public @NonNull List<ShoppingItem> getProducts() {
+    public List<ShoppingItem> getProducts() {
         return new ArrayList<>(products.values());
     }
 

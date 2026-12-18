@@ -1,7 +1,6 @@
 package com.rojas.library.users.application.view;
 
 import io.swagger.v3.oas.annotations.media.Schema;
-import lombok.NonNull;
 
 import java.util.UUID;
 
@@ -13,14 +12,14 @@ public record AdminUserView(
                 format = "uuid",
                 requiredMode = Schema.RequiredMode.REQUIRED
         )
-        @NonNull UUID id,
+        UUID id,
 
         @Schema(
                 description = "Unique username of the user",
                 example = "jrojas_dev",
                 requiredMode = Schema.RequiredMode.REQUIRED
         )
-        @NonNull String userName,
+        String userName,
 
         @Schema(
                 description = "Registered email address of the user",
@@ -28,7 +27,7 @@ public record AdminUserView(
                 format = "email",
                 requiredMode = Schema.RequiredMode.REQUIRED
         )
-        @NonNull String email,
+        String email,
 
         @Schema(
                 description = "Indicates whether the user holds administrator privileges",
