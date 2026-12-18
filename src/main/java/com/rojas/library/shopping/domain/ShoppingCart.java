@@ -1,13 +1,11 @@
 package com.rojas.library.shopping.domain;
 
 import com.rojas.library.shopping.domain.book.Book;
-import lombok.Getter;
 
 import java.util.*;
 import java.util.stream.Collectors;
 
 public class ShoppingCart {
-    @Getter
     private final UUID userId;
 
     private final Map<UUID, ShoppingItem> products;
@@ -61,5 +59,9 @@ public class ShoppingCart {
 
     public boolean isEmpty() {
         return this.products.isEmpty();
+    }
+
+    public UUID getUserId() {
+        return userId;
     }
 }

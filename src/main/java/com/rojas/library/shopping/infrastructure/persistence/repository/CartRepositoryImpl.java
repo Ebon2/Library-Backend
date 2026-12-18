@@ -5,18 +5,23 @@ import com.rojas.library.shopping.domain.ShoppingCart;
 import com.rojas.library.shopping.domain.ShoppingItem;
 import com.rojas.library.shopping.domain.book.Book;
 import com.rojas.library.shopping.infrastructure.persistence.entity.CartItemEntity;
-import lombok.RequiredArgsConstructor;
 import org.jetbrains.annotations.Contract;
 import org.jetbrains.annotations.Unmodifiable;
 import org.springframework.stereotype.Repository;
 
-import java.util.*;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Optional;
+import java.util.UUID;
 import java.util.stream.Collectors;
 
 @Repository
-@RequiredArgsConstructor
 public class CartRepositoryImpl implements CartRepository {
     private final JpaCartRepository jpaCartRepository;
+
+    public CartRepositoryImpl(final JpaCartRepository jpaCartRepository) {
+        this.jpaCartRepository = jpaCartRepository;
+    }
 
     @Override
     public void update(ShoppingCart cart) {

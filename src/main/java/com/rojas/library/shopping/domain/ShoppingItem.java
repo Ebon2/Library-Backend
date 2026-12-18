@@ -1,9 +1,7 @@
 package com.rojas.library.shopping.domain;
 
 import com.rojas.library.shopping.domain.book.Book;
-import lombok.Getter;
 
-@Getter
 public final class ShoppingItem {
     private final Book book;
     private final int quantity;
@@ -22,5 +20,13 @@ public final class ShoppingItem {
 
     public ShoppingItem withQuantity(int quantity) {
         return new ShoppingItem(book, quantity);
+    }
+
+    public Book getBook() {
+        return book;
+    }
+
+    public int getQuantity() {
+        return quantity;
     }
 }

@@ -9,7 +9,6 @@ import com.rojas.library.shopping.application.service.exception.CartNotFoundExce
 import com.rojas.library.shopping.application.views.CartView;
 import com.rojas.library.shopping.domain.events.ShoppingCartEvents;
 import com.rojas.library.users.application.port.in.UserAuthUseCase;
-import lombok.RequiredArgsConstructor;
 import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -20,13 +19,26 @@ import java.util.UUID;
 
 @Service
 @Transactional
-@RequiredArgsConstructor
 public class ShoppingUserService implements ShoppingUserUseCase {
     private final CartRepository cartRepository;
     private final ApplicationEventPublisher publisher;
     private final UserAuthUseCase userAuthUseCase;
     private final BookRepository bookService;
     private final CartMapper cartMapper;
+
+    public ShoppingUserService(
+            final CartRepository cartRepository,
+            final ApplicationEventPublisher publisher,
+            final UserAuthUseCase userAuthUseCase,
+            final BookRepository bookService,
+            final CartMapper cartMapper
+    ) {
+        this.cartRepository  = cartRepository;
+        this.publisher       = publisher;
+        this.userAuthUseCase = userAuthUseCase;
+        this.bookService     = bookService;
+        this.cartMapper      = cartMapper;
+    }
 
     @Override
     public CartView addToCart(UUID bookId, int quantity) {
