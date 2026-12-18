@@ -1,21 +1,18 @@
 package com.rojas.library.users.infrastructure.persistence.entity;
 
-import jakarta.persistence.*;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
-import lombok.AllArgsConstructor;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
+import org.jspecify.annotations.NullUnmarked;
 
 import java.util.UUID;
 
 @Entity
-@Getter
-@Setter
-@NoArgsConstructor
-@AllArgsConstructor
+@NullUnmarked
 @Table(name = "users")
 public class UserEntity {
 
@@ -37,4 +34,62 @@ public class UserEntity {
 
     @Column(name = "is_admin", nullable = false)
     private boolean isAdmin = false;
+
+    @SuppressWarnings("unused")
+    protected UserEntity() {
+    }
+
+    public UserEntity(
+            final UUID id,
+            final String userName,
+            final String email,
+            final String password,
+            final boolean isAdmin
+    ) {
+        this.id       = id;
+        this.userName = userName;
+        this.email    = email;
+        this.password = password;
+        this.isAdmin  = isAdmin;
+    }
+
+    public UUID getId() {
+        return id;
+    }
+
+    public void setId(final UUID id) {
+        this.id = id;
+    }
+
+    public String getUserName() {
+        return userName;
+    }
+
+    public void setUserName(final String userName) {
+        this.userName = userName;
+    }
+
+    public String getEmail() {
+        return email;
+    }
+
+    public void setEmail(final String email) {
+        this.email = email;
+    }
+
+    public String getPassword() {
+        return password;
+    }
+
+    public void setPassword(final String password) {
+        this.password = password;
+    }
+
+    public boolean isAdmin() {
+        return isAdmin;
+    }
+
+    public void setAdmin(final boolean admin) {
+        isAdmin = admin;
+    }
 }

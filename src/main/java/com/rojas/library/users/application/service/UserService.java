@@ -13,7 +13,6 @@ import com.rojas.library.users.application.view.AdminUserView;
 import com.rojas.library.users.application.view.UserView;
 import com.rojas.library.users.domain.User;
 import com.rojas.library.users.domain.events.UserEvents;
-import lombok.RequiredArgsConstructor;
 import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
@@ -25,12 +24,23 @@ import java.util.UUID;
 
 @Service
 @Transactional
-@RequiredArgsConstructor
 public class UserService implements UserUseCase, AdminUserUseCase, UserAuthUseCase {
     private final UserRepository userRepository;
     private final PasswordEncoder passwordEncoder;
     private final CurrentUserProvider currentUserProvider;
     private final ApplicationEventPublisher eventPublisher;
+
+    public UserService(
+            final UserRepository userRepository,
+            final PasswordEncoder passwordEncoder,
+            final CurrentUserProvider currentUserProvider,
+            final ApplicationEventPublisher eventPublisher
+    ) {
+        this.userRepository      = userRepository;
+        this.passwordEncoder     = passwordEncoder;
+        this.currentUserProvider = currentUserProvider;
+        this.eventPublisher      = eventPublisher;
+    }
 
     @Override
     @Transactional(readOnly = true)
