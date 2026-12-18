@@ -6,6 +6,7 @@ import com.rojas.library.dbLogs.application.views.LogView;
 import com.rojas.library.dbLogs.domain.AuditLog;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.jspecify.annotations.Nullable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -22,7 +23,12 @@ public class LogService implements LogUseCase {
 
     @Override
     public void registerLogEvent(
-            UUID actorId, String actorUsername, String action, Instant timestamp, Map<String, Object> details) {
+            @Nullable UUID actorId,
+            String actorUsername,
+            String action,
+            Instant timestamp,
+            Map<String, Object> details
+    ) {
         try {
             var log = AuditLog.create(
                     actorId,
@@ -49,7 +55,7 @@ public class LogService implements LogUseCase {
 
     @Override
     public List<LogView> findWithFilters(
-            UUID actorId,
+            @Nullable UUID actorId,
             Set<String> auditActions
     ) {
         return this.getAll()

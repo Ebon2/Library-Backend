@@ -1,6 +1,7 @@
 package com.rojas.library.users.domain.events;
 
 import com.rojas.library.shared.event.AuditEvent;
+import org.jspecify.annotations.Nullable;
 
 import java.time.Instant;
 import java.util.Map;
@@ -9,7 +10,7 @@ import java.util.UUID;
 public sealed interface UserEvents extends AuditEvent permits UserCreatedEvent, UserUpdatedEvent {
 
     static UserEvents updateEvent(
-            UUID actorId,
+            @Nullable UUID actorId,
             String actorUsername,
             UUID targetId,
             Map<String, Object> details
@@ -24,7 +25,7 @@ public sealed interface UserEvents extends AuditEvent permits UserCreatedEvent, 
     }
 
     static UserEvents createEvent(
-            UUID userId,
+            @Nullable UUID userId,
             String username
     ) {
         return  new UserCreatedEvent(

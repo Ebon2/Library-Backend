@@ -1,6 +1,7 @@
 package com.rojas.library.loans.domain.events;
 
 import com.rojas.library.shared.event.AuditEvent;
+import org.jspecify.annotations.Nullable;
 
 import java.time.Instant;
 import java.util.Map;
@@ -10,7 +11,7 @@ public sealed interface LoanEvents extends AuditEvent
         permits LoanCreatedEvent, LoanDeletedEvent, LoanReturnedEvent, LoanUpdatedEvent {
     static LoanEvents createEvent(
             UUID loanId,
-            UUID actorId,
+            @Nullable UUID actorId,
             String actorUsername,
             UUID bookId
     ) {
@@ -25,7 +26,7 @@ public sealed interface LoanEvents extends AuditEvent
 
     static LoanEvents deleteEvent(
             UUID loanId,
-            UUID actorId,
+            @Nullable UUID actorId,
             String actorUsername
     ) {
         return new LoanDeletedEvent(
@@ -38,7 +39,7 @@ public sealed interface LoanEvents extends AuditEvent
 
     static LoanEvents returnedEvent(
             UUID loanId,
-            UUID actorId,
+            @Nullable UUID actorId,
             UUID bookId,
             String actorUsername
     ) {

@@ -1,6 +1,7 @@
 package com.rojas.library.shopping.domain.events;
 
 import com.rojas.library.shared.event.AuditEvent;
+import org.jspecify.annotations.Nullable;
 
 import java.time.Instant;
 import java.util.List;
@@ -15,7 +16,7 @@ public sealed interface ShoppingCartEvents extends AuditEvent
     }
 
     static ShoppingCartEvents CartItemAddedEvent(
-            UUID actorId,
+            @Nullable UUID actorId,
             String actorUsername,
             UUID item,
             int quantity
@@ -30,7 +31,7 @@ public sealed interface ShoppingCartEvents extends AuditEvent
     }
 
     static ShoppingCartEvents updatedQuantity(
-            UUID actorId,
+            @Nullable UUID actorId,
             String actorUsername,
             Map<UUID, Integer> items
     ) {
@@ -38,7 +39,7 @@ public sealed interface ShoppingCartEvents extends AuditEvent
     }
 
     static ShoppingCartEvents itemsRemovedEvent(
-            UUID actorId,
+            @Nullable UUID actorId,
             String actorUsername,
             List<UUID> items
     ) {

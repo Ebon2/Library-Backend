@@ -2,6 +2,7 @@ package com.rojas.library.books.domain.events;
 
 import com.rojas.library.shared.event.AuditEvent;
 import lombok.NonNull;
+import org.jspecify.annotations.Nullable;
 import org.springframework.modulith.NamedInterface;
 
 import java.time.Instant;
@@ -12,9 +13,9 @@ public sealed interface BookEvents extends AuditEvent
         permits BookCreatedEvent, BookDeletedEvent, BookUpdatedEvent {
 
     static BookDeletedEvent deleteEvent(
-            UUID actorId,
+            @Nullable UUID actorId,
             String actorUsername,
-            @NonNull UUID bookId
+            UUID bookId
     ){
         return new BookDeletedEvent(
                 actorId,
@@ -25,11 +26,11 @@ public sealed interface BookEvents extends AuditEvent
     }
 
     static BookUpdatedEvent updateEvent(
-            UUID actorId,
+            @Nullable UUID actorId,
             String actorUsername,
-            @NonNull UUID bookId,
-            @NonNull String bookType,
-            @NonNull Map<String, Object> details
+            UUID bookId,
+            String bookType,
+            Map<String, Object> details
     ){
         return new BookUpdatedEvent(
                 actorId,
@@ -42,11 +43,11 @@ public sealed interface BookEvents extends AuditEvent
     }
 
     static BookCreatedEvent createEvent(
-            UUID actorId,
+            @Nullable UUID actorId,
             String actorUsername,
-            @NonNull UUID bookId,
-            @NonNull String bookTitle,
-            @NonNull String type
+            UUID bookId,
+            String bookTitle,
+            String type
     ) {
         return new BookCreatedEvent(
                 actorId,

@@ -1,6 +1,7 @@
 package com.rojas.library.sales.domain.events;
 
 import org.jetbrains.annotations.Contract;
+import org.jspecify.annotations.Nullable;
 
 import java.math.BigDecimal;
 import java.time.Instant;
@@ -9,7 +10,7 @@ import java.util.Map;
 import java.util.UUID;
 
 public record SalePaidSolicitedEvent(
-        UUID actorId,
+        @Nullable UUID actorId,
         String actorUsername,
         UUID saleId,
         BigDecimal total,

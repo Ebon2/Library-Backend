@@ -9,6 +9,7 @@ import com.rojas.library.books.application.service.exception.BookNotFoundExcepti
 import com.rojas.library.books.domain.*;
 import com.rojas.library.books.domain.events.BookEvents;
 import com.rojas.library.books.domain.events.BookUpdatedEvent;
+import com.rojas.library.books.infrastructure.persistence.entity.BookEntity;
 import com.rojas.library.users.application.port.in.UserAuthUseCase;
 import lombok.AllArgsConstructor;
 import lombok.NonNull;
@@ -82,12 +83,11 @@ public class BookAdminService implements BookAdminUseCase {
         );
         var bookUpdated = bookRepository.update(book);
 
-        publisher.publishEvent(new BookUpdatedEvent(
+        publisher.publishEvent(BookEvents.updateEvent(
                 userAuthUseCase.getCurrentUserId(),
                 userAuthUseCase.getCurrentUserName(),
                 id,
                 "PHYSICAL",
-                Instant.now(),
                 Map.of(
                         "title", title,
                         "author", author,

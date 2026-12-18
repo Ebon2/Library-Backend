@@ -1,6 +1,7 @@
 package com.rojas.library.sales.domain.events;
 
 import com.rojas.library.shared.event.AuditEvent;
+import org.jspecify.annotations.Nullable;
 
 import java.math.BigDecimal;
 import java.time.Instant;
@@ -11,7 +12,7 @@ public sealed interface SaleEvents extends AuditEvent
         permits SalePaidDeclinedEvent, SalePaidSolicitedEvent, SalePaidSuccessEvent {
 
     static SalePaidSolicitedEvent paidSolicited(
-            UUID actorId,
+            @Nullable UUID actorId,
             String actorUsername,
             UUID saleId,
             BigDecimal total,
@@ -28,7 +29,7 @@ public sealed interface SaleEvents extends AuditEvent
     }
 
     static SalePaidSuccessEvent paidSuccess(
-            UUID actorId,
+            @Nullable UUID actorId,
             String actorUsername,
             UUID saleId,
             String externalTransactionId,
@@ -47,7 +48,7 @@ public sealed interface SaleEvents extends AuditEvent
     }
 
     static SalePaidDeclinedEvent paidDeclined(
-            UUID actorId,
+            @Nullable UUID actorId,
             String actorUsername,
             UUID saleId,
             String failureCode,
