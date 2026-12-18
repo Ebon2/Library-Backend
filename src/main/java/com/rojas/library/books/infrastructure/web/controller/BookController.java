@@ -13,7 +13,6 @@ import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.constraints.NotNull;
-import lombok.AllArgsConstructor;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -23,11 +22,14 @@ import java.util.UUID;
 
 @RestController
 @RequestMapping("/api/books")
-@AllArgsConstructor
 @Tag(name = "Books", description = "Endpoints for searching and retrieving book catalog details")
 @SecurityRequirement(name = "basicAuth")
 public class BookController {
-    private BookUseCase bookUseCase;
+    private final BookUseCase bookUseCase;
+
+    public BookController(final BookUseCase bookUseCase) {
+        this.bookUseCase = bookUseCase;
+    }
 
     @Operation(
             summary = "Search books by title and optional format types",

@@ -8,14 +8,12 @@ import com.rojas.library.books.domain.PhysicalBook;
 import com.rojas.library.books.infrastructure.persistence.entity.BookEntity;
 import com.rojas.library.books.infrastructure.persistence.entity.DigitalBookEntity;
 import com.rojas.library.books.infrastructure.persistence.entity.PhysicalBookEntity;
-import lombok.RequiredArgsConstructor;
 import org.hibernate.Hibernate;
 import org.springframework.stereotype.Repository;
 
 import java.util.*;
 
 @Repository
-@RequiredArgsConstructor
 public class BookRepositoryImpl implements BookRepository {
     private static final Map<Class<? extends BookEntity>, List<String>> CLASS_LIST_MAP = Map.of(
             PhysicalBookEntity.class, List.of(
@@ -27,6 +25,10 @@ public class BookRepositoryImpl implements BookRepository {
     );
 
     private final JpaBookRepository jpaBookRepository;
+
+    public BookRepositoryImpl(final JpaBookRepository jpaBookRepository) {
+        this.jpaBookRepository = jpaBookRepository;
+    }
 
     @Override
     public List<Book> getAll() {

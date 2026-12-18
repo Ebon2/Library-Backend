@@ -1,23 +1,19 @@
 package com.rojas.library.books.application.service;
 
+import com.rojas.library.books.application.port.in.BookAdminUseCase;
+import com.rojas.library.books.application.port.out.BookRepository;
+import com.rojas.library.books.application.service.exception.BookNotFoundException;
 import com.rojas.library.books.application.view.BookAdminView;
 import com.rojas.library.books.application.view.BookBasicView;
 import com.rojas.library.books.application.view.BookDetails;
-import com.rojas.library.books.application.port.out.BookRepository;
-import com.rojas.library.books.application.port.in.BookAdminUseCase;
-import com.rojas.library.books.application.service.exception.BookNotFoundException;
 import com.rojas.library.books.domain.*;
 import com.rojas.library.books.domain.events.BookEvents;
-import com.rojas.library.books.domain.events.BookUpdatedEvent;
-import com.rojas.library.books.infrastructure.persistence.entity.BookEntity;
 import com.rojas.library.users.application.port.in.UserAuthUseCase;
-import lombok.AllArgsConstructor;
 import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.math.BigDecimal;
-import java.time.Instant;
 import java.time.LocalDate;
 import java.util.List;
 import java.util.Map;
@@ -25,12 +21,21 @@ import java.util.UUID;
 
 @Service
 @Transactional
-@AllArgsConstructor
 public class BookAdminService implements BookAdminUseCase {
     private final BookRepository bookRepository;
     private final UserAuthUseCase userAuthUseCase;
     private final ApplicationEventPublisher publisher;
-    
+
+    public BookAdminService(
+            final BookRepository bookRepository,
+            final UserAuthUseCase userAuthUseCase,
+            final ApplicationEventPublisher publisher
+    ) {
+        this.bookRepository  = bookRepository;
+        this.userAuthUseCase = userAuthUseCase;
+        this.publisher       = publisher;
+    }
+
     @Override
     @Transactional(readOnly = true)
     public List<BookBasicView> findAll() {

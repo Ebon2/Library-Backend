@@ -17,7 +17,6 @@ import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
-import lombok.AllArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
@@ -30,12 +29,15 @@ import java.util.List;
 import java.util.UUID;
 
 @RestController
-@AllArgsConstructor
 @RequestMapping("/api/admin/books")
 @Tag(name = "Admin - Books", description = "Administrative endpoints for managing the library book catalog and inventory")
 @SecurityRequirement(name = "basicAuth")
 public class BookAdminController {
-    private BookAdminUseCase bookAdminUseCase;
+    private final BookAdminUseCase bookAdminUseCase;
+
+    public BookAdminController(final BookAdminUseCase bookAdminUseCase) {
+        this.bookAdminUseCase = bookAdminUseCase;
+    }
 
     @Operation(
             summary = "List all books",
