@@ -2,11 +2,10 @@ package com.rojas.library.shopping.domain;
 
 import com.rojas.library.shopping.domain.book.Book;
 import lombok.Getter;
-import lombok.NonNull;
 
 @Getter
 public final class ShoppingItem {
-    private final @NonNull Book book;
+    private final Book book;
     private final int quantity;
 
     private ShoppingItem() throws IllegalAccessException {
@@ -14,7 +13,7 @@ public final class ShoppingItem {
     }
 
     public ShoppingItem(
-            @NonNull Book book,
+            Book book,
             int quantity
     ) {
         this.book = book;

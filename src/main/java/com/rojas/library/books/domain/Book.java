@@ -1,7 +1,6 @@
 package com.rojas.library.books.domain;
 
 import lombok.Getter;
-import lombok.NonNull;
 import lombok.Setter;
 import lombok.experimental.SuperBuilder;
 
@@ -15,33 +14,28 @@ import java.util.UUID;
 @Getter
 @SuperBuilder(toBuilder = true)
 public sealed abstract class Book permits DigitalBook, PhysicalBook {
-    @NonNull
     private final UUID id;
 
     @Setter
-    @NonNull
     private String title;
 
     @Setter
-    @NonNull
     private String author;
 
     @Setter
-    @NonNull
     private LocalDate publicationDate;
 
-    @NonNull
     private BigDecimal price;
 
     private int totalCount;
     private int activeLoans;
 
     protected Book(
-            @NonNull UUID id,
-            @NonNull String title,
-            @NonNull String author,
-            @NonNull BigDecimal price,
-            @NonNull LocalDate publicationDate,
+            UUID id,
+            String title,
+            String author,
+            BigDecimal price,
+            LocalDate publicationDate,
             int totalCount,
             int activeLoans
     ) {
@@ -112,7 +106,7 @@ public sealed abstract class Book permits DigitalBook, PhysicalBook {
     }
 
 
-    public void setPrice(@NonNull BigDecimal price) {
+    public void setPrice(BigDecimal price) {
         if (price.compareTo(BigDecimal.ZERO) < 0)
             throw new IllegalArgumentException("The price cannot be less than 0");
 

@@ -2,7 +2,9 @@ package com.rojas.library.books.infrastructure.web.request;
 
 import com.rojas.library.books.application.view.BookDetails;
 import io.swagger.v3.oas.annotations.media.Schema;
+import jakarta.validation.Valid;
 import jakarta.validation.constraints.*;
+import org.jspecify.annotations.Nullable;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
@@ -57,11 +59,11 @@ public record CreateBookRequest(
                 description = "Specific details for a physical edition (mutually exclusive with digitalDetails)",
                 requiredMode = Schema.RequiredMode.NOT_REQUIRED
         )
-        BookDetails.Physical physicalDetails,
+        @Valid BookDetails.@Nullable Physical physicalDetails,
 
         @Schema(
                 description = "Specific details for a digital edition (mutually exclusive with physicalDetails)",
                 requiredMode = Schema.RequiredMode.NOT_REQUIRED
         )
-        BookDetails.Digital digitalDetails
+        @Valid BookDetails.@Nullable Digital digitalDetails
 ) {}

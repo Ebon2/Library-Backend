@@ -13,7 +13,6 @@ import com.rojas.library.users.application.view.AdminUserView;
 import com.rojas.library.users.application.view.UserView;
 import com.rojas.library.users.domain.User;
 import com.rojas.library.users.domain.events.UserEvents;
-import lombok.NonNull;
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -35,7 +34,7 @@ public class UserService implements UserUseCase, AdminUserUseCase, UserAuthUseCa
 
     @Override
     @Transactional(readOnly = true)
-    public UserView getByUserName(@NonNull String username) {
+    public UserView getByUserName(String username) {
         return userRepository
                 .findByName(username)
                 .map(this::toUserView)
@@ -44,9 +43,9 @@ public class UserService implements UserUseCase, AdminUserUseCase, UserAuthUseCa
 
     @Override
     public UserView register(
-            @NonNull String username,
-            @NonNull String email,
-            @NonNull String rawPassword
+            String username,
+            String email,
+            String rawPassword
     ) {
         if (userRepository.existsByUsername(username))
             throw new UserNameAlreadyExistsException(username);
@@ -67,7 +66,7 @@ public class UserService implements UserUseCase, AdminUserUseCase, UserAuthUseCa
     }
 
     @Override
-    public UserView updatePassword(@NonNull UUID id, @NonNull String newPassword) {
+    public UserView updatePassword(UUID id, String newPassword) {
         var user = userRepository.findById(id)
                 .orElseThrow(() -> new UserNotFoundException(id));
 
@@ -88,7 +87,7 @@ public class UserService implements UserUseCase, AdminUserUseCase, UserAuthUseCa
 
     @Override
     @Transactional(readOnly = true)
-    public AdminUserView getUser(@NonNull UUID id) {
+    public AdminUserView getUser(UUID id) {
         requireCurrentAdmin();
         return userRepository
                 .findById(id)
@@ -108,13 +107,13 @@ public class UserService implements UserUseCase, AdminUserUseCase, UserAuthUseCa
     }
 
     @Override
-    public void deleteUser(@NonNull UUID id) {
+    public void deleteUser(UUID id) {
         requireCurrentAdmin();
         userRepository.deleteUser(id);
     }
 
     @Override
-    public AdminUserView setAdmin(@NonNull UUID id) {
+    public AdminUserView setAdmin(UUID id) {
         requireCurrentAdmin();
         var user = userRepository.findById(id)
                 .orElseThrow(() -> new UserNotFoundException(id));
@@ -137,7 +136,7 @@ public class UserService implements UserUseCase, AdminUserUseCase, UserAuthUseCa
     }
 
     @Override
-    public AdminUserView removeAdmin(@NonNull UUID id) {
+    public AdminUserView removeAdmin(UUID id) {
         requireCurrentAdmin();
         var user = userRepository.findById(id)
                 .orElseThrow(() -> new UserNotFoundException(id));
@@ -159,7 +158,7 @@ public class UserService implements UserUseCase, AdminUserUseCase, UserAuthUseCa
         return this.toAdminUserView(user);
     }
 
-    private UserView toUserView(@NonNull User user) {
+    private UserView toUserView(User user) {
         return new UserView(
                 user.getId(),
                 user.getUserName(),
@@ -168,7 +167,7 @@ public class UserService implements UserUseCase, AdminUserUseCase, UserAuthUseCa
         );
     }
 
-    private AdminUserView toAdminUserView(@NonNull User user) {
+    private AdminUserView toAdminUserView(User user) {
         return new AdminUserView(
                 user.getId(),
                 user.getUserName(),
@@ -178,13 +177,13 @@ public class UserService implements UserUseCase, AdminUserUseCase, UserAuthUseCa
     }
 
     @Override
-    public void requireAdmin(@NonNull UUID adminId) {
+    public void requireAdmin(UUID adminId) {
         if (!userRepository.isAdmin(adminId))
             throw new UserIsNotAdminException(adminId);
     }
 
     @Override
-    public UUID getIdByUserName(@NonNull String userName) {
+    public UUID getIdByUserName(String userName) {
         return this.getByUserName(userName).id();
     }
 

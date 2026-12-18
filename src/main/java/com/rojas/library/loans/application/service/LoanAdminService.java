@@ -10,7 +10,6 @@ import com.rojas.library.loans.domain.Loan;
 import com.rojas.library.loans.domain.events.LoanEvents;
 import com.rojas.library.users.application.port.in.UserAuthUseCase;
 import lombok.AllArgsConstructor;
-import lombok.NonNull;
 import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -41,7 +40,7 @@ public class LoanAdminService implements LoanAdminUseCase {
     @Override
     @Transactional(readOnly = true)
     public List<LoanView> getAllLoansByUserName(
-            @NonNull String userName
+            String userName
     ) {
         userAuth.requireCurrentAdmin();
 
@@ -56,7 +55,7 @@ public class LoanAdminService implements LoanAdminUseCase {
 
     @Override
     @Transactional(readOnly = true)
-    public LoanAdminView findById(@NonNull UUID loanId) {
+    public LoanAdminView findById(UUID loanId) {
         userAuth.requireCurrentAdmin();
 
         return loanRepository
@@ -66,7 +65,7 @@ public class LoanAdminService implements LoanAdminUseCase {
     }
 
     @Override
-    public void deleteLoan(@NonNull UUID loanId) {
+    public void deleteLoan(UUID loanId) {
         userAuth.requireCurrentAdmin();
 
         var adminId = userAuth.getCurrentUserId();

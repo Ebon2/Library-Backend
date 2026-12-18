@@ -1,7 +1,6 @@
 package com.rojas.library.loans.domain;
 
 import lombok.Getter;
-import lombok.NonNull;
 
 import java.time.LocalDate;
 import java.util.UUID;
@@ -11,35 +10,28 @@ import java.util.UUID;
  */
 @Getter
 public class Loan {
-    @NonNull
     private final UUID id;
 
-    @NonNull
     private final LocalDate creationDate;
 
-    @NonNull
     private final UUID bookId;
 
-    @NonNull
     private final UUID userId;
 
-    @NonNull
     private final String bookTitle;
 
-    @NonNull
     private final String userName;
 
-    @NonNull
     private LoanState state;
 
     public Loan(
-            @NonNull UUID id,
-            @NonNull LocalDate creationDate,
-            @NonNull UUID bookId,
-            @NonNull UUID userId,
-            @NonNull String bookTitle,
-            @NonNull String userName,
-            @NonNull LoanState state
+            UUID id,
+            LocalDate creationDate,
+            UUID bookId,
+            UUID userId,
+            String bookTitle,
+            String userName,
+            LoanState state
     ) {
         this.bookTitle = bookTitle;
         this.userName = userName;
@@ -77,10 +69,10 @@ public class Loan {
      * @return a new loan
      */
     public static Loan newLoan(
-            @NonNull UUID bookId,
-            @NonNull UUID userId,
-            @NonNull String userName,
-            @NonNull String bookTitle
+            UUID bookId,
+            UUID userId,
+            String userName,
+            String bookTitle
     ) {
         return new Loan(UUID.randomUUID(), LocalDate.now(), bookId, userId, bookTitle, userName, LoanState.ACTIVE);
     }

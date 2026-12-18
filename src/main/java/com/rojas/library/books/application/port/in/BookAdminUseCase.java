@@ -4,7 +4,6 @@ import com.rojas.library.books.application.view.BookAdminView;
 import com.rojas.library.books.application.view.BookBasicView;
 import com.rojas.library.books.domain.DigitalBookType;
 import com.rojas.library.books.domain.PasteType;
-import lombok.NonNull;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
@@ -14,56 +13,56 @@ import java.util.UUID;
 public interface BookAdminUseCase {
 
     List<BookBasicView> findAll();
-    BookAdminView findById(@NonNull UUID id);
+    BookAdminView findById(UUID id);
 
     BookAdminView updatePhysicalBook(
-            @NonNull UUID id,
-            @NonNull String title,
-            @NonNull String author,
-            @NonNull LocalDate publicationDate,
-            @NonNull BigDecimal price,
+            UUID id,
+            String title,
+            String author,
+            LocalDate publicationDate,
+            BigDecimal price,
             int totalAccount,
-            @NonNull PasteType pasteType,
+            PasteType pasteType,
             int pages,
-            @NonNull String dedicatory
+            String dedicatory
     );
 
     BookAdminView updateDigitalBook(
-            @NonNull UUID id,
-            @NonNull String title,
-            @NonNull String author,
-            @NonNull LocalDate publicationDate,
-            @NonNull BigDecimal price,
+            UUID id,
+            String title,
+            String author,
+            LocalDate publicationDate,
+            BigDecimal price,
             int totalAccount,
             float sizeMB,
-            @NonNull DigitalBookType type,
-            @NonNull String typography
+            DigitalBookType type,
+            String typography
     );
 
     BookAdminView createPhysicalBook(
-            @NonNull String title,
-            @NonNull String author,
-            @NonNull LocalDate publicationDate,
-            @NonNull BigDecimal price,
+            String title,
+            String author,
+            LocalDate publicationDate,
+            BigDecimal price,
             int totalAccount,
             PasteType pasteType,
             int pages,
             String dedicatory
     );
     BookAdminView createDigital(
-            @NonNull String title,
-            @NonNull String author,
-            @NonNull LocalDate publicationDate,
-            @NonNull BigDecimal price,
+            String title,
+            String author,
+            LocalDate publicationDate,
+            BigDecimal price,
             int totalAccount,
             float sizeMB,
-            @NonNull DigitalBookType type,
-            @NonNull String typography
+            DigitalBookType type,
+            String typography
     );
 
-    void delete(@NonNull UUID id);
+    void delete(UUID id);
 
-    void activateNewLoan(@NonNull UUID bookId);
+    void activateNewLoan(UUID bookId);
 
-    void returnLoan(@NonNull UUID bookId);
+    void returnLoan(UUID bookId);
 }

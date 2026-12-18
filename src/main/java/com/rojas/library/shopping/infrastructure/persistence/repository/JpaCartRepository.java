@@ -1,7 +1,6 @@
 package com.rojas.library.shopping.infrastructure.persistence.repository;
 
 import com.rojas.library.shopping.infrastructure.persistence.entity.CartItemEntity;
-import lombok.NonNull;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
@@ -17,7 +16,7 @@ public interface JpaCartRepository extends JpaRepository<CartItemEntity, CartIte
 
     @Modifying(clearAutomatically = true, flushAutomatically = true)
     @Query("DELETE FROM CartItemEntity c WHERE c.id.userId = :userId")
-    void deleteAllById_UserId(@Param("userId") @NonNull UUID userId);
+    void deleteAllById_UserId(@Param("userId") UUID userId);
 
 
     boolean existsById_UserId(UUID userId);

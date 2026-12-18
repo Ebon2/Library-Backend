@@ -2,7 +2,6 @@ package com.rojas.library.integration.infrastructure.adapter;
 
 import com.rojas.library.books.application.port.in.BookAdminUseCase;
 import com.rojas.library.loans.application.port.out.BookRepository;
-import lombok.NonNull;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 
@@ -14,7 +13,7 @@ public class LoanBookRepositoryAdapter implements BookRepository {
     private final BookAdminUseCase bookAdminUseCase;
 
     @Override
-    public Book findById(@NonNull UUID bookId) {
+    public Book findById(UUID bookId) {
         var book = bookAdminUseCase.findById(bookId);
         return new BookRepository.Book(
                 bookId,

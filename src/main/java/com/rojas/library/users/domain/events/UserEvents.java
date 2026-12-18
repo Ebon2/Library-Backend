@@ -7,7 +7,8 @@ import java.time.Instant;
 import java.util.Map;
 import java.util.UUID;
 
-public sealed interface UserEvents extends AuditEvent permits UserCreatedEvent, UserUpdatedEvent {
+public sealed interface UserEvents extends AuditEvent
+        permits UserCreatedEvent, UserUpdatedEvent {
 
     static UserEvents updateEvent(
             @Nullable UUID actorId,

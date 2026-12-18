@@ -3,6 +3,7 @@ package com.rojas.library.books.infrastructure.web.request;
 import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.*;
+import org.jspecify.annotations.Nullable;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
@@ -54,12 +55,12 @@ public record UpdateBookRequest(
                 description = "Specific metadata if the book has a digital edition (optional)",
                 requiredMode = Schema.RequiredMode.NOT_REQUIRED
         )
-        @Valid DetailsBookRequest.Digital digitalDetails,
+        @Valid DetailsBookRequest.@Nullable Digital digitalDetails,
 
         @Schema(
                 description = "Specific metadata if the book has a physical edition (optional)",
                 requiredMode = Schema.RequiredMode.NOT_REQUIRED
         )
-        @Valid DetailsBookRequest.Physical physicalDetails
+        @Valid DetailsBookRequest.@Nullable Physical physicalDetails
 ) {
 }

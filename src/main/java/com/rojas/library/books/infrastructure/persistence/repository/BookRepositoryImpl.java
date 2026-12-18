@@ -8,7 +8,6 @@ import com.rojas.library.books.domain.PhysicalBook;
 import com.rojas.library.books.infrastructure.persistence.entity.BookEntity;
 import com.rojas.library.books.infrastructure.persistence.entity.DigitalBookEntity;
 import com.rojas.library.books.infrastructure.persistence.entity.PhysicalBookEntity;
-import lombok.NonNull;
 import lombok.RequiredArgsConstructor;
 import org.hibernate.Hibernate;
 import org.springframework.stereotype.Repository;
@@ -39,7 +38,7 @@ public class BookRepositoryImpl implements BookRepository {
     }
 
     @Override
-    public List<Book> findByTitle(@NonNull String title) {
+    public List<Book> findByTitle(String title) {
         return jpaBookRepository
                 .findByTitleContainingIgnoreCase(title)
                 .stream()
@@ -48,7 +47,7 @@ public class BookRepositoryImpl implements BookRepository {
     }
 
     @Override
-    public List<Book> findByTitleAndType(@NonNull String title, @NonNull List<String> types) {
+    public List<Book> findByTitleAndType(String title, List<String> types) {
         if (types.isEmpty()) return Collections.emptyList();
 
         Set<Class<? extends BookEntity>> uniqueTypes = new LinkedHashSet<>();
@@ -71,7 +70,7 @@ public class BookRepositoryImpl implements BookRepository {
     }
 
     @Override
-    public List<Book> findByAuthor(@NonNull String author) {
+    public List<Book> findByAuthor(String author) {
         return jpaBookRepository
                 .findByAuthor(author)
                 .stream()
@@ -80,14 +79,14 @@ public class BookRepositoryImpl implements BookRepository {
     }
 
     @Override
-    public Optional<Book> findById(@NonNull UUID id) {
+    public Optional<Book> findById(UUID id) {
         return  jpaBookRepository
                 .findById(id)
                 .map(this::entityToBook);
     }
 
     @Override
-    public Book update(@NonNull Book book) {
+    public Book update(Book book) {
         BookEntity existingEntity = jpaBookRepository.findById(book.getId())
                 .orElseThrow(() -> new BookNotFoundException(book.getId()));
 
@@ -99,14 +98,14 @@ public class BookRepositoryImpl implements BookRepository {
     }
 
     @Override
-    public Book create(@NonNull Book book) {
+    public Book create(Book book) {
         var newBook = jpaBookRepository.save(this.bookToEntity(book));
 
         return this.entityToBook(newBook);
     }
 
     @Override
-    public void delete(@NonNull UUID id) {
+    public void delete(UUID id) {
         jpaBookRepository.deleteById(id);
     }
 

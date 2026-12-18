@@ -11,7 +11,6 @@ import com.rojas.library.loans.domain.LoanState;
 import com.rojas.library.loans.domain.events.LoanEvents;
 import com.rojas.library.users.application.port.in.UserAuthUseCase;
 import lombok.AllArgsConstructor;
-import lombok.NonNull;
 import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -30,7 +29,7 @@ public class LoanService implements LoanUseCase {
     private final BookRepository bookService;
 
     @Override
-    public LoanView createLoan(@NonNull UUID bookId) {
+    public LoanView createLoan(UUID bookId) {
         var book = bookService.findById(bookId);
 
         var userId = userAuthUseCase.getCurrentUserId();
@@ -63,7 +62,7 @@ public class LoanService implements LoanUseCase {
     }
 
     @Override
-    public LoanView returnLoan(@NonNull UUID loanId) {
+    public LoanView returnLoan(UUID loanId) {
         var userId = userAuthUseCase.getCurrentUserId();
         var username = userAuthUseCase.getCurrentUserName();
 
@@ -89,7 +88,7 @@ public class LoanService implements LoanUseCase {
 
     @Override
     @Transactional(readOnly = true)
-    public LoanView getLoanById(@NonNull UUID loanId) {
+    public LoanView getLoanById(UUID loanId) {
         var loan =  loanRepository
                 .findById(loanId)
                 .orElseThrow(() -> new LoanNotFoundException(loanId));
@@ -103,7 +102,7 @@ public class LoanService implements LoanUseCase {
     }
 
     @Override
-    public LoanView deleteLoan(@NonNull UUID loanId) {
+    public LoanView deleteLoan(UUID loanId) {
         var userId = userAuthUseCase.getCurrentUserId();
 
         var loan = loanRepository

@@ -4,7 +4,6 @@ import com.rojas.library.loans.application.port.out.LoanRepository;
 import com.rojas.library.loans.domain.Loan;
 import com.rojas.library.loans.infrastructure.persistence.entity.LoanEntity;
 import lombok.AllArgsConstructor;
-import lombok.NonNull;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
@@ -17,20 +16,20 @@ public class LoanRepositoryImpl implements LoanRepository {
     private final JpaLoanRepository  jpaLoanRepository;
 
     @Override
-    public Optional<Loan> findById(@NonNull UUID loanId) {
+    public Optional<Loan> findById(UUID loanId) {
         return jpaLoanRepository
                 .findById(loanId)
                 .map(this::toDomain);
     }
 
     @Override
-    public Optional<UUID> findUserIdByLoanId(@NonNull UUID loanId) {
+    public Optional<UUID> findUserIdByLoanId(UUID loanId) {
         return jpaLoanRepository
                 .findUserByLoanId(loanId);
     }
 
     @Override
-    public void deleteById(@NonNull UUID loanId) {
+    public void deleteById(UUID loanId) {
         jpaLoanRepository.deleteById(loanId);
     }
 
@@ -44,7 +43,7 @@ public class LoanRepositoryImpl implements LoanRepository {
     }
 
     @Override
-    public List<Loan> getByUserId(@NonNull UUID userId) {
+    public List<Loan> getByUserId(UUID userId) {
         return jpaLoanRepository
                 .findAllByUserId(userId)
                 .stream()
@@ -53,17 +52,17 @@ public class LoanRepositoryImpl implements LoanRepository {
     }
 
     @Override
-    public void update(@NonNull Loan loan) {
+    public void update(Loan loan) {
         jpaLoanRepository.save(this.toEntity(loan));
     }
 
     @Override
-    public void save(@NonNull Loan loan) {
+    public void save(Loan loan) {
         jpaLoanRepository.save(this.toEntity(loan));
     }
 
     @Override
-    public Optional<Loan> getById(@NonNull UUID loanId) {
+    public Optional<Loan> getById(UUID loanId) {
         return jpaLoanRepository
                 .findById(loanId)
                 .map(this::toDomain);

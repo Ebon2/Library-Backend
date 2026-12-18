@@ -12,7 +12,6 @@ import com.rojas.library.books.domain.events.BookUpdatedEvent;
 import com.rojas.library.books.infrastructure.persistence.entity.BookEntity;
 import com.rojas.library.users.application.port.in.UserAuthUseCase;
 import lombok.AllArgsConstructor;
-import lombok.NonNull;
 import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -45,7 +44,7 @@ public class BookAdminService implements BookAdminUseCase {
 
     @Override
     @Transactional(readOnly = true)
-    public BookAdminView findById(@NonNull UUID id) {
+    public BookAdminView findById(UUID id) {
         userAuthUseCase.requireCurrentAdmin();
         return bookRepository
                 .findById(id)
@@ -55,15 +54,15 @@ public class BookAdminService implements BookAdminUseCase {
 
     @Override
     public BookAdminView updatePhysicalBook(
-            @NonNull UUID id,
-            @NonNull String title,
-            @NonNull String author,
-            @NonNull LocalDate publicationDate,
-            @NonNull BigDecimal price,
+            UUID id,
+            String title,
+            String author,
+            LocalDate publicationDate,
+            BigDecimal price,
             int totalAccount,
-            @NonNull PasteType pasteType,
+            PasteType pasteType,
             int pages,
-            @NonNull String dedicatory
+            String dedicatory
     ) {
         var existing = bookRepository.findById(id)
                 .orElseThrow(() -> new BookNotFoundException(id));
@@ -104,15 +103,15 @@ public class BookAdminService implements BookAdminUseCase {
 
     @Override
     public BookAdminView updateDigitalBook(
-            @NonNull UUID id,
-            @NonNull String title,
-            @NonNull String author,
-            @NonNull LocalDate publicationDate,
-            @NonNull BigDecimal price,
+            UUID id,
+            String title,
+            String author,
+            LocalDate publicationDate,
+            BigDecimal price,
             int totalAccount,
             float sizeMB,
-            @NonNull DigitalBookType type,
-            @NonNull String typography
+            DigitalBookType type,
+            String typography
     ) {
         userAuthUseCase.requireCurrentAdmin();
 
@@ -155,10 +154,10 @@ public class BookAdminService implements BookAdminUseCase {
 
     @Override
     public BookAdminView createPhysicalBook(
-            @NonNull String title,
-            @NonNull String author,
-            @NonNull LocalDate publicationDate,
-            @NonNull BigDecimal price,
+            String title,
+            String author,
+            LocalDate publicationDate,
+            BigDecimal price,
             int totalAccount,
             PasteType pasteType,
             int pages,
@@ -184,14 +183,14 @@ public class BookAdminService implements BookAdminUseCase {
 
     @Override
     public BookAdminView createDigital(
-            @NonNull String title,
-            @NonNull String author,
-            @NonNull LocalDate publicationDate,
-            @NonNull BigDecimal price,
+            String title,
+            String author,
+            LocalDate publicationDate,
+            BigDecimal price,
             int totalAccount,
             float sizeMB,
-            @NonNull DigitalBookType type,
-            @NonNull String typography
+            DigitalBookType type,
+            String typography
     ) {
         userAuthUseCase.requireCurrentAdmin();
         var book = DigitalBook.newBook(
@@ -212,7 +211,7 @@ public class BookAdminService implements BookAdminUseCase {
     }
 
     @Override
-    public void delete(@NonNull UUID id) {
+    public void delete(UUID id) {
         userAuthUseCase.requireCurrentAdmin();
         bookRepository.delete(id);
         publisher.publishEvent(BookEvents.deleteEvent(
@@ -223,7 +222,7 @@ public class BookAdminService implements BookAdminUseCase {
     }
 
     @Override
-    public void activateNewLoan(@NonNull UUID bookId) {
+    public void activateNewLoan(UUID bookId) {
         var book = bookRepository
                 .findById(bookId)
                 .orElseThrow(() -> new BookNotFoundException(bookId));
@@ -243,7 +242,7 @@ public class BookAdminService implements BookAdminUseCase {
     }
 
     @Override
-    public void returnLoan(@NonNull UUID bookId) {
+    public void returnLoan(UUID bookId) {
         var book =  bookRepository
                 .findById(bookId)
                 .orElseThrow(() -> new BookNotFoundException(bookId));

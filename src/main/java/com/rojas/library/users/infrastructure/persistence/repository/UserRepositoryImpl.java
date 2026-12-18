@@ -3,8 +3,8 @@ package com.rojas.library.users.infrastructure.persistence.repository;
 import com.rojas.library.users.application.port.out.UserRepository;
 import com.rojas.library.users.domain.User;
 import com.rojas.library.users.infrastructure.persistence.entity.UserEntity;
-import lombok.AllArgsConstructor;
-import lombok.NonNull;
+import lombok.RequiredArgsConstructor;
+import org.apache.commons.lang3.NotImplementedException;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
@@ -12,52 +12,53 @@ import java.util.Optional;
 import java.util.UUID;
 
 @Repository
-@AllArgsConstructor
+@RequiredArgsConstructor
 public class UserRepositoryImpl implements UserRepository {
     private final JpaUserRepository jpaUserRepository;
 
     @Override
-    public Optional<User> findByEmail(@NonNull String email) {
-        return Optional.empty();
+    public Optional<User> findByEmail(String email) {
+        //TODO
+        throw new NotImplementedException();
     }
 
     @Override
-    public Optional<User> findByName(@NonNull String name) {
+    public Optional<User> findByName(String name) {
         return jpaUserRepository.findByUserName(name).map(this::entityToUser);
     }
 
     @Override
-    public Optional<User> findById(@NonNull UUID id) {
+    public Optional<User> findById(UUID id) {
         return jpaUserRepository.findById(id).map(this::entityToUser);
     }
 
     @Override
-    public boolean existsByEmail(@NonNull String email) {
+    public boolean existsByEmail(String email) {
         return jpaUserRepository.existsByEmail(email);
     }
 
     @Override
-    public boolean existsByUsername(@NonNull String userName) {
+    public boolean existsByUsername(String userName) {
         return jpaUserRepository.existsByUserName(userName);
     }
 
     @Override
-    public boolean existsById(@NonNull UUID id) {
+    public boolean existsById(UUID id) {
         return jpaUserRepository.existsById(id);
     }
 
     @Override
-    public boolean isAdmin(@NonNull UUID id) {
+    public boolean isAdmin(UUID id) {
         return jpaUserRepository.existsByIdAndIsAdminTrue(id);
     }
 
     @Override
-    public void saveUser(@NonNull User user) {
+    public void saveUser(User user) {
         jpaUserRepository.save(userToEntity(user));
     }
 
     @Override
-    public void updateUser(@NonNull User user) {
+    public void updateUser(User user) {
         this.saveUser(user);
     }
 
@@ -67,7 +68,7 @@ public class UserRepositoryImpl implements UserRepository {
     }
 
     @Override
-    public void deleteUser(@NonNull UUID id) {
+    public void deleteUser(UUID id) {
         jpaUserRepository.deleteById(id);
     }
 
