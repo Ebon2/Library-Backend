@@ -1,19 +1,15 @@
 package com.rojas.library.books.infrastructure.persistence.repository;
 
 import com.rojas.library.books.infrastructure.persistence.entity.BookEntity;
-import org.jspecify.annotations.NullMarked;
-import org.springframework.data.jpa.repository.EntityGraph;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
-import java.util.Optional;
 import java.util.UUID;
 
 @Repository
-@NullMarked
 public interface JpaBookRepository extends JpaRepository<BookEntity, UUID> {
 
     List<BookEntity> findByTitleContainingIgnoreCase(String title);

@@ -4,7 +4,6 @@ import com.rojas.library.sales.application.port.in.SaleBackendUseCase;
 import com.rojas.library.sales.application.port.out.PayRoll;
 import com.rojas.library.sales.application.port.out.SaleRepository;
 import com.rojas.library.sales.domain.events.SaleEvents;
-import lombok.RequiredArgsConstructor;
 import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -15,11 +14,20 @@ import java.util.UUID;
 
 @Service
 @Transactional
-@RequiredArgsConstructor
 public class SaleBackendService implements SaleBackendUseCase {
     private final PayRoll payRoll;
     private final SaleRepository saleRepository;
     private final ApplicationEventPublisher publisher;
+
+    public SaleBackendService(
+            final PayRoll payRoll,
+            final SaleRepository saleRepository,
+            final ApplicationEventPublisher publisher
+    ) {
+        this.payRoll        = payRoll;
+        this.saleRepository = saleRepository;
+        this.publisher      = publisher;
+    }
 
     public void handlePayment(
             UUID idempotencyKey,

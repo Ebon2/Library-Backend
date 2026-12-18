@@ -4,20 +4,14 @@ import jakarta.persistence.*;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
-import lombok.AllArgsConstructor;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
+import org.jspecify.annotations.NullUnmarked;
 
 import java.io.Serializable;
 import java.math.BigDecimal;
 import java.util.UUID;
 
 @Entity
-@Getter
-@Setter
-@NoArgsConstructor
-@AllArgsConstructor
+@NullUnmarked
 @Table(name = "cart_items")
 public class CartItemEntity {
 
@@ -43,12 +37,54 @@ public class CartItemEntity {
         this.quantity = quantity;
     }
 
+    public CartItemEntity(final CartItemId id, final BookSnapshot book, final int quantity, final String currency) {
+        this.id       = id;
+        this.book     = book;
+        this.quantity = quantity;
+        this.currency = currency;
+    }
+
+    public CartItemEntity() {
+    }
+
     public UUID getUserId() {
         return id != null ? id.userId() : null;
     }
 
     public UUID getBookId() {
         return id != null ? id.bookId() : null;
+    }
+
+    public CartItemId getId() {
+        return id;
+    }
+
+    public void setId(final CartItemId id) {
+        this.id = id;
+    }
+
+    public BookSnapshot getBook() {
+        return book;
+    }
+
+    public void setBook(final BookSnapshot book) {
+        this.book = book;
+    }
+
+    public int getQuantity() {
+        return quantity;
+    }
+
+    public void setQuantity(final int quantity) {
+        this.quantity = quantity;
+    }
+
+    public String getCurrency() {
+        return currency;
+    }
+
+    public void setCurrency(final String currency) {
+        this.currency = currency;
     }
 
     @Embeddable

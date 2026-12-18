@@ -2,17 +2,13 @@ package com.rojas.library.loans.infrastructure.persistence.entity;
 
 import com.rojas.library.loans.domain.LoanState;
 import jakarta.persistence.*;
+import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
-import lombok.*;
 
 import java.time.LocalDate;
 import java.util.UUID;
 
 @Entity
-@Getter
-@Setter
-@AllArgsConstructor
-@NoArgsConstructor
 @Table(name = "loans")
 public class LoanEntity {
 
@@ -31,11 +27,11 @@ public class LoanEntity {
     @Column(name = "book_id", nullable = false)
     private UUID bookId;
 
-    @NotNull
+    @NotBlank
     @Column(name = "username", nullable = false)
     private String username;
 
-    @NotNull
+    @NotBlank
     @Column(name = "book_title", nullable = false)
     private String bookTitle;
 
@@ -43,4 +39,73 @@ public class LoanEntity {
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
     private LoanState state;
+
+    public LoanEntity(
+            final UUID id,
+            final LocalDate creationDate,
+            final UUID userId,
+            final UUID bookId,
+            final String username,
+            final String bookTitle,
+            final LoanState state
+    ) {
+        this.id           = id;
+        this.creationDate = creationDate;
+        this.userId       = userId;
+        this.bookId       = bookId;
+        this.username     = username;
+        this.bookTitle    = bookTitle;
+        this.state        = state;
+    }
+
+    @SuppressWarnings("unused")
+    protected LoanEntity() {}
+
+    public UUID getId() {
+        return id;
+    }
+
+    public LocalDate getCreationDate() {
+        return creationDate;
+    }
+
+    public UUID getUserId() {
+        return userId;
+    }
+
+    public void setUserId(final UUID userId) {
+        this.userId = userId;
+    }
+
+    public UUID getBookId() {
+        return bookId;
+    }
+
+    public void setBookId(final UUID bookId) {
+        this.bookId = bookId;
+    }
+
+    public String getUsername() {
+        return username;
+    }
+
+    public void setUsername(final String username) {
+        this.username = username;
+    }
+
+    public String getBookTitle() {
+        return bookTitle;
+    }
+
+    public void setBookTitle(final String bookTitle) {
+        this.bookTitle = bookTitle;
+    }
+
+    public LoanState getState() {
+        return state;
+    }
+
+    public void setState(final LoanState state) {
+        this.state = state;
+    }
 }

@@ -12,7 +12,6 @@ import com.rojas.library.sales.domain.Sale;
 import com.rojas.library.sales.domain.SaleStatus;
 import com.rojas.library.sales.domain.cart.CartItem;
 import com.rojas.library.users.application.port.in.UserAuthUseCase;
-import lombok.RequiredArgsConstructor;
 import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -22,12 +21,23 @@ import java.util.UUID;
 
 @Service
 @Transactional
-@RequiredArgsConstructor
 public class SaleUserService implements SaleUserUseCase {
     private final ApplicationEventPublisher publisher;
     private final UserAuthUseCase userAuthUseCase;
     private final CartRepository cartRepository;
     private final SaleRepository saleRepository;
+
+    public SaleUserService(
+            final ApplicationEventPublisher publisher,
+            final UserAuthUseCase userAuthUseCase,
+            final CartRepository cartRepository,
+            final SaleRepository saleRepository
+    ) {
+        this.publisher       = publisher;
+        this.userAuthUseCase = userAuthUseCase;
+        this.cartRepository  = cartRepository;
+        this.saleRepository  = saleRepository;
+    }
 
     @Override
     public UUID sell(UUID idempotencyKey, String paymentMethodId) {

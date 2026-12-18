@@ -1,8 +1,5 @@
 package com.rojas.library.books.domain;
 
-import lombok.*;
-import lombok.experimental.SuperBuilder;
-
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.UUID;
@@ -10,15 +7,11 @@ import java.util.UUID;
 /**
  * Digital book entity representation, extends of book
  */
-@Getter
-@SuperBuilder(toBuilder = true)
-public final class DigitalBook extends Book{
+public final class DigitalBook extends Book {
     private float sizeMB;
 
-    @Setter
     private DigitalBookType type;
 
-    @Setter
     private String typography;
 
     public DigitalBook(
@@ -42,8 +35,8 @@ public final class DigitalBook extends Book{
                 totalCount,
                 activeLoans
         );
-        this.sizeMB = sizeMB;
-        this.type = type;
+        this.sizeMB     = sizeMB;
+        this.type       = type;
         this.typography = typography;
     }
 
@@ -77,4 +70,14 @@ public final class DigitalBook extends Book{
 
         this.sizeMB = sizeMB;
     }
+
+    public float getSizeMB() {return this.sizeMB;}
+
+    public DigitalBookType getType() {return this.type;}
+
+    public String getTypography() {return this.typography;}
+
+    public void setType(DigitalBookType type) {this.type = type;}
+
+    public void setTypography(String typography) {this.typography = typography;}
 }

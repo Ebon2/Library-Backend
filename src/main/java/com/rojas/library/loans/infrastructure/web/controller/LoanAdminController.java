@@ -12,7 +12,6 @@ import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import io.swagger.v3.oas.annotations.tags.Tag;
-import lombok.AllArgsConstructor;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -21,12 +20,15 @@ import java.util.List;
 import java.util.UUID;
 
 @RestController
-@AllArgsConstructor
 @RequestMapping("/api/admin/loans")
 @Tag(name = "Admin - Loans", description = "Administrative endpoints for inspecting and managing all library book loans")
 @SecurityRequirement(name = "basicAuth")
 public class LoanAdminController {
     private final LoanAdminUseCase loanAdminUseCase;
+
+    public LoanAdminController(final LoanAdminUseCase loanAdminUseCase) {
+        this.loanAdminUseCase = loanAdminUseCase;
+    }
 
     @Operation(
             summary = "List all loans",

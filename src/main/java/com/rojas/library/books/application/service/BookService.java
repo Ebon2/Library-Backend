@@ -10,7 +10,6 @@ import com.rojas.library.books.application.port.in.BookUseCase;
 import com.rojas.library.books.domain.Book;
 import com.rojas.library.books.domain.DigitalBook;
 import com.rojas.library.books.domain.PhysicalBook;
-import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -18,13 +17,16 @@ import java.util.List;
 import java.util.UUID;
 
 @Service
-@AllArgsConstructor
 @Transactional(readOnly = true)
 public class BookService implements BookUseCase {
     private final List<String> VALID_TYPES = List.of(
             "DIG", "DIGITAL", "DIGITALBOOK", "DIGITAL_BOOK",
             "PHY", "PHYSICAL", "PHYSICALBOOK", "PHYSICAL_BOOK"
     );
+
+    public BookService(final BookRepository bookRepository) {
+        this.bookRepository = bookRepository;
+    }
 
     private final BookRepository bookRepository;
 

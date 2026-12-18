@@ -1,22 +1,14 @@
 package com.rojas.library.books.domain;
 
-import lombok.Getter;
-import lombok.Setter;
-import lombok.experimental.SuperBuilder;
-
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.UUID;
 
-@Getter
-@SuperBuilder(toBuilder = true)
-public final class PhysicalBook extends Book{
-    @Setter
+public final class PhysicalBook extends Book {
     private PasteType pasteType;
 
     private int pages;
 
-    @Setter
     private String dedicatory;
 
     public PhysicalBook(
@@ -40,8 +32,8 @@ public final class PhysicalBook extends Book{
                 totalCount,
                 activeLoans
         );
-        this.pasteType = pasteType;
-        this.pages = pages;
+        this.pasteType  = pasteType;
+        this.pages      = pages;
         this.dedicatory = dedicatory;
     }
 
@@ -75,4 +67,14 @@ public final class PhysicalBook extends Book{
 
         this.pages = pages;
     }
+
+    public PasteType getPasteType() {return this.pasteType;}
+
+    public int getPages() {return this.pages;}
+
+    public String getDedicatory() {return this.dedicatory;}
+
+    public void setPasteType(PasteType pasteType) {this.pasteType = pasteType;}
+
+    public void setDedicatory(String dedicatory) {this.dedicatory = dedicatory;}
 }

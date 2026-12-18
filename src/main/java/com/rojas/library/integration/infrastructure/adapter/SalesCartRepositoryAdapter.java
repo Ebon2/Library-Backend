@@ -6,7 +6,6 @@ import com.rojas.library.sales.domain.cart.CartItem;
 import com.rojas.library.shopping.application.port.in.ShoppingBackendUseCase;
 import com.rojas.library.shopping.application.views.CartView;
 import com.rojas.library.shopping.application.views.ShoppingItemView;
-import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 
 import java.util.Optional;
@@ -14,9 +13,13 @@ import java.util.UUID;
 import java.util.stream.Collectors;
 
 @Component
-@RequiredArgsConstructor
 public class SalesCartRepositoryAdapter implements CartRepository {
     private final ShoppingBackendUseCase cartRepository;
+
+    public SalesCartRepositoryAdapter(final ShoppingBackendUseCase cartRepository) {
+        this.cartRepository = cartRepository;
+    }
+
     @Override
     public Optional<Cart> getCartByUserId(UUID userId) {
         try {

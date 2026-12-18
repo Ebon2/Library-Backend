@@ -14,7 +14,6 @@ import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
-import lombok.AllArgsConstructor;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -25,12 +24,15 @@ import java.util.List;
 import java.util.UUID;
 
 @RestController
-@AllArgsConstructor
 @RequestMapping("/api/loans")
 @Tag(name = "Loans", description = "Endpoints for users to request, view, return, and cancel book loans")
 @SecurityRequirement(name = "basicAuth")
 public class LoanController {
     private final LoanUseCase loanUseCase;
+
+    public LoanController(final LoanUseCase loanUseCase) {
+        this.loanUseCase = loanUseCase;
+    }
 
     @Operation(
             summary = "Create a new book loan",

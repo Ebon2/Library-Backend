@@ -1,17 +1,18 @@
 package com.rojas.library.integration.infrastructure.message;
 
 import com.rojas.library.books.domain.events.BookDeletedEvent;
-import com.rojas.library.sales.domain.events.SaleEvents;
 import com.rojas.library.sales.domain.events.SalePaidSolicitedEvent;
 import com.rojas.library.shopping.application.port.in.ShoppingBackendUseCase;
 import com.rojas.library.users.domain.events.UserCreatedEvent;
-import lombok.RequiredArgsConstructor;
 import org.springframework.modulith.events.ApplicationModuleListener;
 import org.springframework.stereotype.Component;
 
 @Component
-@RequiredArgsConstructor
 public class ShoppingEventHandler {
+    public ShoppingEventHandler(final ShoppingBackendUseCase service) {
+        this.service = service;
+    }
+
     private final ShoppingBackendUseCase service;
 
     @ApplicationModuleListener

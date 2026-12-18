@@ -8,7 +8,6 @@ import com.rojas.library.shopping.application.service.exception.UserHasShoppingC
 import com.rojas.library.shopping.application.views.CartView;
 import com.rojas.library.shopping.domain.ShoppingCart;
 import com.rojas.library.shopping.domain.events.ShoppingCartEvents;
-import lombok.RequiredArgsConstructor;
 import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -18,11 +17,20 @@ import java.util.UUID;
 
 @Service
 @Transactional
-@RequiredArgsConstructor
 public class ShoppingBackendService implements ShoppingBackendUseCase {
     private final ApplicationEventPublisher publisher;
     private final CartMapper cartMapper;
     private final CartRepository cartRepository;
+
+    public ShoppingBackendService(
+            final ApplicationEventPublisher publisher,
+            final CartMapper cartMapper,
+            final CartRepository cartRepository
+    ) {
+        this.publisher      = publisher;
+        this.cartMapper     = cartMapper;
+        this.cartRepository = cartRepository;
+    }
 
     @Override
     public void createCart(UUID userId){

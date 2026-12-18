@@ -1,4 +1,3 @@
-@NullMarked
 @ApplicationModule(
         displayName = "Loans Registry",
         allowedDependencies = {
@@ -6,6 +5,7 @@
                 "users :: auth"
         }
 )
+@NullMarked
 package com.rojas.library.loans;
 
 import org.jspecify.annotations.NullMarked;

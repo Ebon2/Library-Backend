@@ -2,21 +2,14 @@ package com.rojas.library.shared.infrastructure.config;
 
 import com.rojas.library.shared.infrastructure.security.CustomAccessDeniedHandler;
 import com.rojas.library.shared.infrastructure.security.CustomAuthenticationEntryPoint;
-import com.rojas.library.users.application.port.out.CurrentUserProvider;
-import com.rojas.library.shared.infrastructure.security.CustomUserDetails;
-import com.rojas.library.users.domain.User;
-import lombok.RequiredArgsConstructor;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpMethod;
 import org.springframework.scheduling.annotation.EnableAsync;
-import org.springframework.security.authentication.AnonymousAuthenticationToken;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
 import org.springframework.security.config.annotation.web.configurers.AbstractHttpConfigurer;
 import org.springframework.security.config.http.SessionCreationPolicy;
-import org.springframework.security.core.Authentication;
-import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
@@ -24,10 +17,17 @@ import org.springframework.security.web.SecurityFilterChain;
 @Configuration
 @EnableWebSecurity
 @EnableAsync
-@RequiredArgsConstructor
 public class SecureConfig {
     private final CustomAuthenticationEntryPoint authEntryPoint;
     private final CustomAccessDeniedHandler accessDeniedHandler;
+
+    public SecureConfig(
+            final CustomAuthenticationEntryPoint authEntryPoint,
+            final CustomAccessDeniedHandler accessDeniedHandler
+    ) {
+        this.authEntryPoint      = authEntryPoint;
+        this.accessDeniedHandler = accessDeniedHandler;
+    }
 
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) {

@@ -13,7 +13,6 @@ import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
-import lombok.RequiredArgsConstructor;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -22,12 +21,15 @@ import java.util.List;
 import java.util.UUID;
 
 @RestController
-@RequiredArgsConstructor
 @RequestMapping("/api/admin/users")
 @Tag(name = "Admin - Users", description = "Administrative endpoints for managing user accounts and privileges")
 @SecurityRequirement(name = "basicAuth")
 public class UserAdminController {
     private final AdminUserUseCase adminUserUseCase;
+
+    public UserAdminController(final AdminUserUseCase adminUserUseCase) {
+        this.adminUserUseCase = adminUserUseCase;
+    }
 
     @Operation(
             summary = "Get user by ID",

@@ -3,7 +3,6 @@ package com.rojas.library.loans.infrastructure.persistence.repository;
 import com.rojas.library.loans.application.port.out.LoanRepository;
 import com.rojas.library.loans.domain.Loan;
 import com.rojas.library.loans.infrastructure.persistence.entity.LoanEntity;
-import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
@@ -11,9 +10,12 @@ import java.util.Optional;
 import java.util.UUID;
 
 @Repository
-@AllArgsConstructor
 public class LoanRepositoryImpl implements LoanRepository {
     private final JpaLoanRepository  jpaLoanRepository;
+
+    public LoanRepositoryImpl(final JpaLoanRepository jpaLoanRepository) {
+        this.jpaLoanRepository = jpaLoanRepository;
+    }
 
     @Override
     public Optional<Loan> findById(UUID loanId) {
