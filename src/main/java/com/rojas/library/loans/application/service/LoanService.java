@@ -7,11 +7,8 @@ import com.rojas.library.loans.application.service.exceptions.LoanNotFoundExcept
 import com.rojas.library.loans.application.service.exceptions.UserIsNotTheOwnerException;
 import com.rojas.library.loans.application.view.LoanView;
 import com.rojas.library.loans.domain.Loan;
-import com.rojas.library.loans.domain.events.LoanCreatedEvent;
-import com.rojas.library.loans.domain.events.LoanEvents;
 import com.rojas.library.loans.domain.LoanState;
-import com.rojas.library.loans.domain.events.LoanReturnedEvent;
-import com.rojas.library.loans.domain.events.LoanUpdatedEvent;
+import com.rojas.library.loans.domain.events.LoanEvents;
 import com.rojas.library.users.application.port.in.UserAuthUseCase;
 import lombok.AllArgsConstructor;
 import lombok.NonNull;
@@ -19,7 +16,6 @@ import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.time.Instant;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
@@ -44,11 +40,10 @@ public class LoanService implements LoanUseCase {
 
         loanRepository.save(loan);
 
-        publisher.publishEvent(new LoanCreatedEvent(
+        publisher.publishEvent(LoanEvents.createEvent(
                 loan.getId(),
                 userId,
                 username,
-                Instant.now(),
                 bookId
         ));
 
@@ -80,12 +75,11 @@ public class LoanService implements LoanUseCase {
 
         loan.returnBook();
 
-        publisher.publishEvent(new LoanReturnedEvent(
+        publisher.publishEvent(LoanEvents.returnedEvent(
                 loan.getId(),
                 userId,
                 loan.getBookId(),
-                username,
-                Instant.now()
+                username
         ));
 
         loanRepository.update(loan);
@@ -122,11 +116,10 @@ public class LoanService implements LoanUseCase {
         loan.deleteSelf();
         loanRepository.update(loan);
 
-        publisher.publishEvent(new LoanUpdatedEvent(
+        publisher.publishEvent(LoanEvents.updateEvent(
                 loan.getId(),
                 userId,
                 userAuthUseCase.getCurrentUserName(),
-                Instant.now(),
                 Map.of("state", LoanState.DELETED)
         ));
 

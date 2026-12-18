@@ -7,7 +7,6 @@ import com.rojas.library.loans.application.service.exceptions.LoanNotFoundExcept
 import com.rojas.library.loans.application.view.LoanAdminView;
 import com.rojas.library.loans.application.view.LoanView;
 import com.rojas.library.loans.domain.Loan;
-import com.rojas.library.loans.domain.events.LoanDeletedEvent;
 import com.rojas.library.loans.domain.events.LoanEvents;
 import com.rojas.library.users.application.port.in.UserAuthUseCase;
 import lombok.AllArgsConstructor;
@@ -16,7 +15,6 @@ import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.time.Instant;
 import java.util.List;
 import java.util.UUID;
 
@@ -82,8 +80,8 @@ public class LoanAdminService implements LoanAdminUseCase {
 
         loanRepository.deleteById(loanId);
 
-        publisher.publishEvent(new LoanDeletedEvent(
-                loanId, adminId, userAuth.getCurrentUserName(), Instant.now()
+        publisher.publishEvent(LoanEvents.deleteEvent(
+                loanId, adminId, userAuth.getCurrentUserName()
         ));
     }
 

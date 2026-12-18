@@ -1,15 +1,17 @@
 package com.rojas.library.loans.domain.events;
 
+import org.jspecify.annotations.Nullable;
+
 import java.time.Instant;
 import java.util.Map;
 import java.util.UUID;
 
 public record LoanCreatedEvent(
         UUID loanId,
-        UUID actorId,
+        @Nullable UUID actorId,
         String actorUsername,
-        Instant timestamp,
-        UUID bookId
+        UUID bookId,
+        Instant timestamp
 ) implements LoanEvents {
     @Override
     public String action() {

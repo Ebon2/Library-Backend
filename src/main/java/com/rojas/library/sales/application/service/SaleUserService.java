@@ -3,7 +3,7 @@ package com.rojas.library.sales.application.service;
 import com.rojas.library.sales.application.port.in.SaleUserUseCase;
 import com.rojas.library.sales.application.port.out.CartRepository;
 import com.rojas.library.sales.application.port.out.SaleRepository;
-import com.rojas.library.sales.application.service.exeption.ActualUserIsNotTheOwnerException;
+import com.rojas.library.sales.application.service.execption.ActualUserIsNotTheOwnerException;
 import com.rojas.library.sales.application.service.execption.CartNotFoundException;
 import com.rojas.library.sales.application.service.execption.SaleNotFoundException;
 import com.rojas.library.sales.application.view.CartItemView;

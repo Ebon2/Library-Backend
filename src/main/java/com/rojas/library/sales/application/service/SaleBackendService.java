@@ -3,7 +3,7 @@ package com.rojas.library.sales.application.service;
 import com.rojas.library.sales.application.port.in.SaleBackendUseCase;
 import com.rojas.library.sales.application.port.out.PayRoll;
 import com.rojas.library.sales.application.port.out.SaleRepository;
-import com.rojas.library.sales.domain.SaleEvents;
+import com.rojas.library.sales.domain.events.SaleEvents;
 import lombok.NonNull;
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.ApplicationEventPublisher;
