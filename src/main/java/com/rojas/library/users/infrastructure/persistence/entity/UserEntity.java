@@ -28,6 +28,7 @@ public class UserEntity {
     @Column(unique = true, nullable = false, length = 100)
     private String email;
 
+    @SuppressWarnings("DefaultAnnotationParam")
     @NotBlank
     @Column(nullable = false, length = 255)
     private String password;

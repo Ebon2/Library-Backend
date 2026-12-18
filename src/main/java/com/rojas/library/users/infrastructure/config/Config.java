@@ -26,6 +26,7 @@ public class Config {
                 throw new RuntimeException("Authentication required");
             }
 
+            //noinspection SuspiciousMethodCalls
             return new User(
                     user.getId(),
                     user.getUsername(),

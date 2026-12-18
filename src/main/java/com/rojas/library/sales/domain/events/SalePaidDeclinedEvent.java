@@ -24,8 +24,8 @@ public record SalePaidDeclinedEvent(
     public Map<String, Object> details() {
         return Map.of(
                 "saleId", saleId,
-                "failureCode", failureCode != null ? failureCode : "UNKNOWN",
-                "reason", reason != null ? reason : "Payment declined"
+                "failureCode", failureCode,
+                "reason", reason
         );
     }
 }
