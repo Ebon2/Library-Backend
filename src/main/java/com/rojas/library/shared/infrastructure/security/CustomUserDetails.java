@@ -1,18 +1,17 @@
 package com.rojas.library.shared.infrastructure.security;
 
-import lombok.Getter;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
+
 import java.util.Collection;
 import java.util.UUID;
 
 public final class CustomUserDetails implements UserDetails {
 
     // Getter para tus datos personalizados
-    @Getter
     private final UUID id;
     private final String username;
-    @Getter
+
     private final String email;
     private final String password;
     private final Collection<? extends GrantedAuthority> authorities;
@@ -40,23 +39,11 @@ public final class CustomUserDetails implements UserDetails {
         return username;
     }
 
-    @Override
-    public boolean isAccountNonExpired() {
-        return true;
+    public UUID getId() {
+        return id;
     }
 
-    @Override
-    public boolean isAccountNonLocked() {
-        return true;
-    }
-
-    @Override
-    public boolean isCredentialsNonExpired() {
-        return true;
-    }
-
-    @Override
-    public boolean isEnabled() {
-        return true;
+    public String getEmail() {
+        return email;
     }
 }
