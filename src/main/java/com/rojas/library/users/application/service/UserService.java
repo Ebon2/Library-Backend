@@ -12,7 +12,7 @@ import com.rojas.library.users.application.service.exception.UserNotFoundExcepti
 import com.rojas.library.users.application.view.AdminUserView;
 import com.rojas.library.users.application.view.UserView;
 import com.rojas.library.users.domain.User;
-import com.rojas.library.users.domain.UserEvents;
+import com.rojas.library.users.domain.events.UserEvents;
 import lombok.NonNull;
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.ApplicationEventPublisher;
