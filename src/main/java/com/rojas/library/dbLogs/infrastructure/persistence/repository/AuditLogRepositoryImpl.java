@@ -3,14 +3,16 @@ package com.rojas.library.dbLogs.infrastructure.persistence.repository;
 import com.rojas.library.dbLogs.application.port.out.LogRepository;
 import com.rojas.library.dbLogs.domain.AuditLog;
 import com.rojas.library.dbLogs.infrastructure.persistence.entity.AuditLogEntity;
-import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
 
 @Repository
-@RequiredArgsConstructor
 public class AuditLogRepositoryImpl implements LogRepository {
+    public AuditLogRepositoryImpl(final JpaAuditLogRepository jpaAuditLogRepository) {
+        this.jpaAuditLogRepository = jpaAuditLogRepository;
+    }
+
     private final JpaAuditLogRepository jpaAuditLogRepository;
 
     @Override
@@ -28,14 +30,14 @@ public class AuditLogRepositoryImpl implements LogRepository {
     }
 
     private AuditLogEntity toEntity(AuditLog auditLog) {
-        return AuditLogEntity.builder()
-                .id(auditLog.id())
-                .actorId(auditLog.actorId())
-                .actorUsername(auditLog.actorUsername())
-                .action(auditLog.action())
-                .details(auditLog.details())
-                .timestamp(auditLog.timestamp())
-                .build();
+        return new AuditLogEntity(
+                auditLog.id(),
+                auditLog.actorId(),
+                auditLog.actorUsername(),
+                auditLog.action(),
+                auditLog.timestamp(),
+                auditLog.details()
+        );
     }
 
     private AuditLog toDomain(AuditLogEntity auditLog) {

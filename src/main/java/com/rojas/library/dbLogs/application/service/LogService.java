@@ -4,20 +4,24 @@ import com.rojas.library.dbLogs.application.port.in.LogUseCase;
 import com.rojas.library.dbLogs.application.port.out.LogRepository;
 import com.rojas.library.dbLogs.application.views.LogView;
 import com.rojas.library.dbLogs.domain.AuditLog;
-import lombok.RequiredArgsConstructor;
-import lombok.extern.slf4j.Slf4j;
 import org.jspecify.annotations.Nullable;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.time.Instant;
 import java.util.*;
 
-@Slf4j
 @Service
 @Transactional
-@RequiredArgsConstructor
 public class LogService implements LogUseCase {
+
+    private static final Logger log = LoggerFactory.getLogger(LogService.class);
+
+    public LogService(final LogRepository logRepository) {
+        this.logRepository = logRepository;
+    }
 
     private final LogRepository logRepository;
 

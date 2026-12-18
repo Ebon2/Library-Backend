@@ -2,13 +2,15 @@ package com.rojas.library.dbLogs.infrastructure.message;
 
 import com.rojas.library.dbLogs.application.port.in.LogUseCase;
 import com.rojas.library.shared.event.AuditEvent;
-import lombok.RequiredArgsConstructor;
 import org.springframework.modulith.events.ApplicationModuleListener;
 import org.springframework.stereotype.Component;
 
 @Component
-@RequiredArgsConstructor
 public class LogsEventHandler {
+    public LogsEventHandler(final LogUseCase logUseCase) {
+        this.logUseCase = logUseCase;
+    }
+
     private final LogUseCase logUseCase;
 
     @ApplicationModuleListener
