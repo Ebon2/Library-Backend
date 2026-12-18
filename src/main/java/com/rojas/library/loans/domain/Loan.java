@@ -1,14 +1,9 @@
 package com.rojas.library.loans.domain;
 
-import lombok.Getter;
-
 import java.time.LocalDate;
 import java.util.UUID;
 
-/**
- * Loan representation, with book and user
- */
-@Getter
+
 public class Loan {
     private final UUID id;
 
@@ -82,5 +77,33 @@ public class Loan {
             throw new IllegalStateException("Loan has not been returned");
 
         state = LoanState.DELETED;
+    }
+
+    public UUID getId() {
+        return id;
+    }
+
+    public LocalDate getCreationDate() {
+        return creationDate;
+    }
+
+    public UUID getBookId() {
+        return bookId;
+    }
+
+    public UUID getUserId() {
+        return userId;
+    }
+
+    public String getBookTitle() {
+        return bookTitle;
+    }
+
+    public String getUserName() {
+        return userName;
+    }
+
+    public LoanState getState() {
+        return state;
     }
 }

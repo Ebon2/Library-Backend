@@ -10,7 +10,6 @@ import com.rojas.library.loans.domain.Loan;
 import com.rojas.library.loans.domain.LoanState;
 import com.rojas.library.loans.domain.events.LoanEvents;
 import com.rojas.library.users.application.port.in.UserAuthUseCase;
-import lombok.AllArgsConstructor;
 import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -21,8 +20,19 @@ import java.util.UUID;
 
 @Service
 @Transactional
-@AllArgsConstructor
 public class LoanService implements LoanUseCase {
+    public LoanService(
+            final LoanRepository loanRepository,
+            final UserAuthUseCase userAuthUseCase,
+            final ApplicationEventPublisher publisher,
+            final BookRepository bookService
+    ) {
+        this.loanRepository  = loanRepository;
+        this.userAuthUseCase = userAuthUseCase;
+        this.publisher       = publisher;
+        this.bookService     = bookService;
+    }
+
     private final LoanRepository loanRepository;
     private final UserAuthUseCase userAuthUseCase;
     private final ApplicationEventPublisher publisher;

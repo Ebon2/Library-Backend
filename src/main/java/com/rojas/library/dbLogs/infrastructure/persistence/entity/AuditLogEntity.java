@@ -11,6 +11,7 @@ import java.util.Map;
 import java.util.UUID;
 
 @Entity
+@SuppressWarnings("unused")
 @Table(name = "logs")
 public class AuditLogEntity {
 
@@ -37,7 +38,7 @@ public class AuditLogEntity {
     @Column(name = "details", columnDefinition = "jsonb", updatable = false)
     private Map<String, Object> details;
 
-    public AuditLogEntity() {
+    protected AuditLogEntity() {
     }
 
     public AuditLogEntity(

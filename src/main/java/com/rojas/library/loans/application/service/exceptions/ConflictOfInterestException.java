@@ -1,11 +1,9 @@
 package com.rojas.library.loans.application.service.exceptions;
 
 import com.rojas.library.shared.exceptions.PrankException;
-import lombok.Getter;
 
 import java.util.UUID;
 
-@Getter
 public class ConflictOfInterestException extends PrankException {
     private final UUID adminId;
     public ConflictOfInterestException(UUID adminId) {

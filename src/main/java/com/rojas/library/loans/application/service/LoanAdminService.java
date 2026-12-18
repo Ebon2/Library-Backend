@@ -9,7 +9,6 @@ import com.rojas.library.loans.application.view.LoanView;
 import com.rojas.library.loans.domain.Loan;
 import com.rojas.library.loans.domain.events.LoanEvents;
 import com.rojas.library.users.application.port.in.UserAuthUseCase;
-import lombok.AllArgsConstructor;
 import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -19,11 +18,20 @@ import java.util.UUID;
 
 @Service
 @Transactional
-@AllArgsConstructor
 public class LoanAdminService implements LoanAdminUseCase {
     private final LoanRepository loanRepository;
     private final UserAuthUseCase userAuth;
     private final ApplicationEventPublisher publisher;
+
+    public LoanAdminService(
+            final LoanRepository loanRepository,
+            final UserAuthUseCase userAuth,
+            final ApplicationEventPublisher publisher
+    ) {
+        this.loanRepository = loanRepository;
+        this.userAuth       = userAuth;
+        this.publisher      = publisher;
+    }
 
     @Override
     @Transactional(readOnly = true)
