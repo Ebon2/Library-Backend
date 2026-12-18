@@ -4,16 +4,18 @@ import com.rojas.library.books.application.port.in.BookAdminUseCase;
 import com.rojas.library.books.application.view.BookAdminView;
 import com.rojas.library.shopping.application.port.out.BookRepository;
 import com.rojas.library.shopping.domain.book.Book;
-import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 
 import java.util.Optional;
 import java.util.UUID;
 
 @Component
-@RequiredArgsConstructor
 public class ShoppingBookRepositoryImpl implements BookRepository {
     private final BookAdminUseCase  bookAdminUseCase;
+
+    public ShoppingBookRepositoryImpl(final BookAdminUseCase bookAdminUseCase) {
+        this.bookAdminUseCase = bookAdminUseCase;
+    }
 
     @Override
     public Optional<Book> findById(UUID bookId) {
