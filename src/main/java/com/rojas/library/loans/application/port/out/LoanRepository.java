@@ -1,6 +1,5 @@
 package com.rojas.library.loans.application.port.out;
 
-import com.rojas.library.loans.application.view.LoanAdminView;
 import com.rojas.library.loans.domain.Loan;
 
 import java.util.List;

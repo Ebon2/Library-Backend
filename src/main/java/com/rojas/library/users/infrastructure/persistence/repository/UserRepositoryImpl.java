@@ -3,7 +3,6 @@ package com.rojas.library.users.infrastructure.persistence.repository;
 import com.rojas.library.users.application.port.out.UserRepository;
 import com.rojas.library.users.domain.User;
 import com.rojas.library.users.infrastructure.persistence.entity.UserEntity;
-import lombok.RequiredArgsConstructor;
 import org.apache.commons.lang3.NotImplementedException;
 import org.springframework.stereotype.Repository;
 
@@ -12,9 +11,12 @@ import java.util.Optional;
 import java.util.UUID;
 
 @Repository
-@RequiredArgsConstructor
 public class UserRepositoryImpl implements UserRepository {
     private final JpaUserRepository jpaUserRepository;
+
+    public UserRepositoryImpl(final JpaUserRepository jpaUserRepository) {
+        this.jpaUserRepository = jpaUserRepository;
+    }
 
     @Override
     public Optional<User> findByEmail(String email) {

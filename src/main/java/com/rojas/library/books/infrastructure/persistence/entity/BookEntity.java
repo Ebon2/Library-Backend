@@ -4,14 +4,15 @@ import jakarta.persistence.*;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
+import org.jspecify.annotations.NullUnmarked;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.UUID;
 
 @Entity
+@NullUnmarked
 @Table(name = "books")
-@SuppressWarnings("unused")
 @Inheritance(strategy = InheritanceType.JOINED)
 public abstract class BookEntity {
 
@@ -44,6 +45,7 @@ public abstract class BookEntity {
     private BigDecimal price;
 
     @Version
+    @SuppressWarnings("unused")
     private long version;
 
     protected BookEntity() {

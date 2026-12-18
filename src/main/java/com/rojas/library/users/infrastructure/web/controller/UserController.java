@@ -13,7 +13,6 @@ import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
-import lombok.RequiredArgsConstructor;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
@@ -23,11 +22,14 @@ import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 import java.net.URI;
 
 @RestController
-@RequiredArgsConstructor
 @RequestMapping("/api/users")
 @Tag(name = "Users", description = "Endpoints for user registration and authenticated profile retrieval")
 public class UserController {
     private final UserUseCase userUseCase;
+
+    public UserController(final UserUseCase userUseCase) {
+        this.userUseCase = userUseCase;
+    }
 
     @Operation(
             summary = "Get current authenticated user profile",

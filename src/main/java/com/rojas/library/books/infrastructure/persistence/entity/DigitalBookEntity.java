@@ -5,12 +5,14 @@ import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
+import org.jspecify.annotations.NullUnmarked;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.UUID;
 
 @Entity
+@NullUnmarked
 @Table(name = "digital_books")
 @PrimaryKeyJoinColumn(name = "id")
 public class DigitalBookEntity extends BookEntity {
@@ -28,6 +30,7 @@ public class DigitalBookEntity extends BookEntity {
     @Column(nullable = false)
     private String typography;
 
+    @SuppressWarnings("unused")
     protected DigitalBookEntity() {
     }
 

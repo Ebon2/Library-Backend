@@ -1,30 +1,37 @@
 package com.rojas.library.users.domain;
 
-import lombok.AllArgsConstructor;
-import lombok.Getter;
-import lombok.Setter;
 import org.jetbrains.annotations.Contract;
-import org.jspecify.annotations.NonNull;
 
 import java.util.UUID;
 
 /**
  * User entity representation
  */
-@Getter
-@AllArgsConstructor
 public class User {
 
-    private UUID id;
+    private final UUID id;
 
     private final  String userName;
 
     private final String email;
 
-    @Setter
     private String pw;
 
     private boolean isAdmin;
+
+    public User(
+            final UUID id,
+            final String userName,
+            final String email,
+            final String pw,
+            final boolean isAdmin
+    ) {
+        this.id       = id;
+        this.userName = userName;
+        this.email    = email;
+        this.pw       = pw;
+        this.isAdmin  = isAdmin;
+    }
 
     /**
      * Sets {@code isAdmin} property as true
@@ -62,5 +69,29 @@ public class User {
             String pwd
     ) {
         return new User(UUID.randomUUID(), userName, email, pwd, false);
+    }
+
+    public void setPw(final String pw) {
+        this.pw = pw;
+    }
+
+    public UUID getId() {
+        return id;
+    }
+
+    public String getUserName() {
+        return userName;
+    }
+
+    public String getEmail() {
+        return email;
+    }
+
+    public String getPw() {
+        return pw;
+    }
+
+    public boolean isAdmin() {
+        return isAdmin;
     }
 }

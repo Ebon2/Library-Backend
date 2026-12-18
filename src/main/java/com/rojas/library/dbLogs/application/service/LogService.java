@@ -65,8 +65,8 @@ public class LogService implements LogUseCase {
         return this.getAll()
                 .stream()
                 .filter(e ->
-                    (actorId == null || actorId.equals(e.actorId())) &&
-                    (auditActions == null || auditActions.isEmpty() || auditActions.contains(e.action()))
+                        (actorId == null || actorId.equals(e.actorId())) &&
+                                (auditActions.isEmpty() || auditActions.contains(e.action()))
                 )
                 .sorted(Comparator.comparing(LogView::timestamp).reversed())
                 .toList();

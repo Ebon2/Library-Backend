@@ -5,13 +5,14 @@ import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import org.hibernate.annotations.JdbcTypeCode;
 import org.hibernate.type.SqlTypes;
+import org.jspecify.annotations.NullUnmarked;
 
 import java.time.Instant;
 import java.util.Map;
 import java.util.UUID;
 
 @Entity
-@SuppressWarnings("unused")
+@NullUnmarked
 @Table(name = "logs")
 public class AuditLogEntity {
 
@@ -38,6 +39,7 @@ public class AuditLogEntity {
     @Column(name = "details", columnDefinition = "jsonb", updatable = false)
     private Map<String, Object> details;
 
+    @SuppressWarnings("unused")
     protected AuditLogEntity() {
     }
 

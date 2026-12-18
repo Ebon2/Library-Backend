@@ -4,11 +4,13 @@ import com.rojas.library.loans.domain.LoanState;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
+import org.jspecify.annotations.NullUnmarked;
 
 import java.time.LocalDate;
 import java.util.UUID;
 
 @Entity
+@NullUnmarked
 @Table(name = "loans")
 public class LoanEntity {
 

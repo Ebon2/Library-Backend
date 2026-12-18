@@ -42,8 +42,8 @@ public class ShoppingCart {
         return new ArrayList<>(products.values());
     }
 
-    public boolean remove(UUID bookId) {
-        return this.products.remove(bookId) != null;
+    public void remove(UUID bookId) {
+        this.products.remove(bookId);
     }
 
     public void updateItems(Map<UUID, Integer> items) {

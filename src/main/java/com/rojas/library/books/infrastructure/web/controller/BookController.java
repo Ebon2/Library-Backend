@@ -62,7 +62,7 @@ public class BookController {
             )
             @RequestParam(required = false) List<String> types
     ) {
-        var list = (types == null || types.isEmpty())
+        var list = types.isEmpty()
                 ? bookUseCase.findByTitle(title)
                 : bookUseCase.findByTitleAndType(title, types);
         return ResponseEntity.ok(list);
