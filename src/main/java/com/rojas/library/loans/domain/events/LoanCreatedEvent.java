@@ -8,8 +8,8 @@ public record LoanCreatedEvent(
         UUID loanId,
         UUID actorId,
         String actorUsername,
-        Instant timestamp,
-        UUID bookId
+        UUID bookId,
+        Instant timestamp
 ) implements LoanEvents {
     @Override
     public String action() {
