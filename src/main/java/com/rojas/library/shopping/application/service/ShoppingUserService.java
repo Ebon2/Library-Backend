@@ -7,7 +7,7 @@ import com.rojas.library.shopping.application.port.out.CartRepository;
 import com.rojas.library.shopping.application.service.exception.BookNotFoundException;
 import com.rojas.library.shopping.application.service.exception.CartNotFoundException;
 import com.rojas.library.shopping.application.views.CartView;
-import com.rojas.library.shopping.domain.ShoppingCartEvents;
+import com.rojas.library.shopping.domain.events.ShoppingCartEvents;
 import com.rojas.library.users.application.port.in.UserAuthUseCase;
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.ApplicationEventPublisher;
