@@ -2,21 +2,14 @@ package com.rojas.library.books.infrastructure.persistence.entity;
 
 import com.rojas.library.books.domain.PasteType;
 import jakarta.persistence.*;
-<<<<<<< HEAD
 import org.jspecify.annotations.NullUnmarked;
-=======
->>>>>>> 14d6e2104eb7655cc7c3da0713d3bac8cbcb4fd8
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.UUID;
 
 @Entity
-<<<<<<< HEAD
 @NullUnmarked
-=======
-@SuppressWarnings("unused")
->>>>>>> 14d6e2104eb7655cc7c3da0713d3bac8cbcb4fd8
 @Table(name = "physical_books")
 @PrimaryKeyJoinColumn(name = "id")
 public class PhysicalBookEntity extends BookEntity {
@@ -49,16 +42,7 @@ public class PhysicalBookEntity extends BookEntity {
     @Column(nullable = false)
     private String dedicatory;
 
-<<<<<<< HEAD
     @SuppressWarnings("unused")
-=======
-    public PhysicalBookEntity(PasteType pasteType, int pages, String dedicatory) {
-        this.pasteType = pasteType;
-        this.pages = pages;
-        this.dedicatory = dedicatory;
-    }
-
->>>>>>> 14d6e2104eb7655cc7c3da0713d3bac8cbcb4fd8
     public PhysicalBookEntity() {
     }
 
