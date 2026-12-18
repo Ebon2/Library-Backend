@@ -1,7 +1,7 @@
 package com.rojas.library.integration.infrastructure.message;
 
 import com.rojas.library.books.domain.events.BookDeletedEvent;
-import com.rojas.library.sales.domain.SaleEvents;
+import com.rojas.library.sales.domain.events.SaleEvents;
 import com.rojas.library.shopping.application.port.in.ShoppingBackendUseCase;
 import com.rojas.library.users.domain.events.UserCreatedEvent;
 import lombok.RequiredArgsConstructor;

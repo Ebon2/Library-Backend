@@ -1,22 +1,20 @@
 package com.rojas.library.shopping.domain.events;
 
 import com.rojas.library.shared.event.AuditEvent;
-import org.springframework.modulith.NamedInterface;
 
 import java.time.Instant;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 
-@NamedInterface("events")
 public sealed interface ShoppingCartEvents extends AuditEvent
         permits CartCreatedEvent, CartItemAddedEvent,
         CartItemsRemovedEvent, CartUpdatedQuantity {
-    static CartCreatedEvent createdEvent(UUID userId) {
+    static ShoppingCartEvents createdEvent(UUID userId) {
         return new CartCreatedEvent(userId, Instant.now());
     }
 
-    static CartItemAddedEvent CartItemAddedEvent(
+    static ShoppingCartEvents CartItemAddedEvent(
             UUID actorId,
             String actorUsername,
             UUID item,
@@ -31,7 +29,7 @@ public sealed interface ShoppingCartEvents extends AuditEvent
         );
     }
 
-    static CartUpdatedQuantity updatedQuantity(
+    static ShoppingCartEvents updatedQuantity(
             UUID actorId,
             String actorUsername,
             Map<UUID, Integer> items
@@ -39,7 +37,7 @@ public sealed interface ShoppingCartEvents extends AuditEvent
         return new CartUpdatedQuantity(actorId, actorUsername, items, Instant.now());
     }
 
-    static CartItemsRemovedEvent itemsRemovedEvent(
+    static ShoppingCartEvents itemsRemovedEvent(
             UUID actorId,
             String actorUsername,
             List<UUID> items
