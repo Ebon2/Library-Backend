@@ -4,19 +4,14 @@ import jakarta.persistence.*;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
-import lombok.*;
-import lombok.experimental.SuperBuilder;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.UUID;
 
-@Getter
-@Setter
 @Entity
-@NoArgsConstructor
-@SuperBuilder
 @Table(name = "books")
+@SuppressWarnings("unused")
 @Inheritance(strategy = InheritanceType.JOINED)
 public abstract class BookEntity {
 
@@ -36,20 +31,95 @@ public abstract class BookEntity {
     private LocalDate publicationDate;
 
     @Min(0)
-    @NotNull
     @Column(nullable = false)
-    private Integer totalCount;
+    private int totalCount;
+
+    @Min(0)
+    @Column(nullable = false)
+    private int activeLoans;
 
     @Min(0)
     @NotNull
-    @Column(nullable = false)
-    private Integer activeLoans;
-
-    @Min(0)
-    @NotNull
-    @Column(name = "price", precision = 10, scale = 2)
+    @Column(name = "price", precision = 10, scale = 2, nullable = false)
     private BigDecimal price;
 
     @Version
-    private Long version;
+    private long version;
+
+    protected BookEntity() {
+    }
+
+    protected BookEntity(
+            UUID id,
+            String title,
+            String author,
+            LocalDate publicationDate,
+            int totalCount,
+            int activeLoans,
+            BigDecimal price
+    ) {
+        this.id = id;
+        this.title = title;
+        this.author = author;
+        this.publicationDate = publicationDate;
+        this.totalCount = totalCount;
+        this.activeLoans = activeLoans;
+        this.price = price;
+    }
+
+    public UUID getId() {
+        return id;
+    }
+
+    public String getTitle() {
+        return title;
+    }
+
+    public void setTitle(String title) {
+        this.title = title;
+    }
+
+    public String getAuthor() {
+        return author;
+    }
+
+    public void setAuthor(String author) {
+        this.author = author;
+    }
+
+    public LocalDate getPublicationDate() {
+        return publicationDate;
+    }
+
+    public void setPublicationDate(LocalDate publicationDate) {
+        this.publicationDate = publicationDate;
+    }
+
+    public int getTotalCount() {
+        return totalCount;
+    }
+
+    public void setTotalCount(int totalCount) {
+        this.totalCount = totalCount;
+    }
+
+    public int getActiveLoans() {
+        return activeLoans;
+    }
+
+    public void setActiveLoans(int activeLoans) {
+        this.activeLoans = activeLoans;
+    }
+
+    public BigDecimal getPrice() {
+        return price;
+    }
+
+    public void setPrice(BigDecimal price) {
+        this.price = price;
+    }
+
+    public long getVersion() {
+        return version;
+    }
 }

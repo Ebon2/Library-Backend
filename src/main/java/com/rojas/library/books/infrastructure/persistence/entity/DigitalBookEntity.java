@@ -4,24 +4,18 @@ import com.rojas.library.books.domain.DigitalBookType;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
-import lombok.*;
-import lombok.experimental.SuperBuilder;
+import jakarta.validation.constraints.Positive;
 
+import java.math.BigDecimal;
 import java.time.LocalDate;
-import java.util.ArrayList;
 import java.util.UUID;
 
-@Getter
-@Setter
 @Entity
-@SuperBuilder
-@NoArgsConstructor
-@EqualsAndHashCode(callSuper = true)
 @Table(name = "digital_books")
 @PrimaryKeyJoinColumn(name = "id")
-public final class DigitalBookEntity extends BookEntity {
+public class DigitalBookEntity extends BookEntity {
 
-
+    @Positive
     @Column(nullable = false, name = "size_mb")
     private float sizeMB;
 
@@ -33,4 +27,49 @@ public final class DigitalBookEntity extends BookEntity {
     @NotBlank
     @Column(nullable = false)
     private String typography;
+
+    protected DigitalBookEntity() {
+    }
+
+    public DigitalBookEntity(
+            UUID id,
+            String title,
+            String author,
+            LocalDate publicationDate,
+            int totalCount,
+            int activeLoans,
+            BigDecimal price,
+            float sizeMB,
+            DigitalBookType type,
+            String typography
+    ) {
+        super(id, title, author, publicationDate, totalCount, activeLoans, price);
+        this.sizeMB = sizeMB;
+        this.type = type;
+        this.typography = typography;
+    }
+
+    public float getSizeMB() {
+        return sizeMB;
+    }
+
+    public void setSizeMB(float sizeMB) {
+        this.sizeMB = sizeMB;
+    }
+
+    public DigitalBookType getType() {
+        return type;
+    }
+
+    public void setType(DigitalBookType type) {
+        this.type = type;
+    }
+
+    public String getTypography() {
+        return typography;
+    }
+
+    public void setTypography(String typography) {
+        this.typography = typography;
+    }
 }

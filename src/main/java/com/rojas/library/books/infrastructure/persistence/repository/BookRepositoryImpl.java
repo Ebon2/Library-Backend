@@ -143,30 +143,30 @@ public class BookRepositoryImpl implements BookRepository {
 
     private BookEntity bookToEntity(Book book) {
         return switch (book){
-            case DigitalBook digitalBook -> DigitalBookEntity.builder()
-                    .id(digitalBook.getId())
-                    .title(digitalBook.getTitle())
-                    .author(digitalBook.getAuthor())
-                    .publicationDate(digitalBook.getPublicationDate())
-                    .totalCount(digitalBook.getTotalCount())
-                    .activeLoans(book.getActiveLoans())
-                    .price(book.getPrice())
-                    .sizeMB(digitalBook.getSizeMB())
-                    .type(digitalBook.getType())
-                    .typography(digitalBook.getTypography())
-                    .build();
-            case PhysicalBook physicalBook -> PhysicalBookEntity.builder()
-                    .id(physicalBook.getId())
-                    .title(physicalBook.getTitle())
-                    .author(physicalBook.getAuthor())
-                    .publicationDate(physicalBook.getPublicationDate())
-                    .totalCount(physicalBook.getTotalCount())
-                    .activeLoans(book.getActiveLoans())
-                    .price(book.getPrice())
-                    .pasteType(physicalBook.getPasteType())
-                    .pages(physicalBook.getPages())
-                    .dedicatory(physicalBook.getDedicatory())
-                    .build();
+            case DigitalBook digitalBook -> new DigitalBookEntity(
+                    digitalBook.getId(),
+                    digitalBook.getTitle(),
+                    digitalBook.getAuthor(),
+                    digitalBook.getPublicationDate(),
+                    digitalBook.getTotalCount(),
+                    book.getActiveLoans(),
+                    book.getPrice(),
+                    digitalBook.getSizeMB(),
+                    digitalBook.getType(),
+                    digitalBook.getTypography()
+            );
+            case PhysicalBook physicalBook -> new PhysicalBookEntity(
+                    physicalBook.getId(),
+                    physicalBook.getTitle(),
+                    physicalBook.getAuthor(),
+                    physicalBook.getPublicationDate(),
+                    physicalBook.getTotalCount(),
+                    book.getActiveLoans(),
+                    book.getPrice(),
+                    physicalBook.getPasteType(),
+                    physicalBook.getPages(),
+                    physicalBook.getDedicatory()
+            );
         };
     }
 
