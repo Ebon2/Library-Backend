@@ -3,19 +3,25 @@ package com.rojas.library.sales.infrastructure.persistence.repository;
 import com.rojas.library.sales.application.port.out.SaleRepository;
 import com.rojas.library.sales.domain.Sale;
 import com.rojas.library.sales.domain.cart.CartItem;
-import com.rojas.library.sales.infrastructure.persistence.entity.SaleItemEntity;
 import com.rojas.library.sales.infrastructure.persistence.entity.SaleEntity;
-import lombok.RequiredArgsConstructor;
+import com.rojas.library.sales.infrastructure.persistence.entity.SaleItemEntity;
 import org.springframework.stereotype.Repository;
 
 import java.util.*;
 import java.util.stream.Collectors;
 
 @Repository
-@RequiredArgsConstructor
 public class SaleRepositoryImpl implements SaleRepository {
     private final JpaItemRepository jpaItemRepository;
     private final JpaSaleRepository jpaSaleRepository;
+
+    public SaleRepositoryImpl(
+            final JpaItemRepository jpaItemRepository,
+            final JpaSaleRepository jpaSaleRepository
+    ) {
+        this.jpaItemRepository = jpaItemRepository;
+        this.jpaSaleRepository = jpaSaleRepository;
+    }
 
     @Override
     public void save(Sale sale) {
@@ -40,26 +46,27 @@ public class SaleRepositoryImpl implements SaleRepository {
     }
 
     private SaleEntity toEntity(Sale sale) {
-        return SaleEntity.builder()
-                .id(sale.getId())
-                .userId(sale.getUserId())
-                .total(sale.getTotal())
-                .currency(sale.getCurrency().toString())
-                .timestamp(sale.getTimestamp())
-                .status(sale.getStatus())
-                .externalTransactionId(sale.getExternalTransactionId())
-                .build();
+        return new  SaleEntity(
+                sale.getId(),
+                sale.getUserId(),
+                sale.getTotal(),
+                sale.getCurrency().toString(),
+                sale.getTimestamp(),
+                sale.getStatus(),
+                sale.getExternalTransactionId()
+        );
     }
 
     private List<SaleItemEntity> toEntity(UUID saleId, Collection<CartItem> items) {
         return items.stream()
-                .map(item -> SaleItemEntity.builder()
-                        .saleId(saleId)
-                        .itemId(item.itemId())
-                        .itemName(item.itemName())
-                        .price(item.price())
-                        .quantity(item.quantity())
-                        .build()
+                .map(item -> new SaleItemEntity(
+                        -1L,
+                        saleId,
+                        item.itemId(),
+                        item.itemName(),
+                        item.price(),
+                        item.quantity()
+                    )
                 )
                 .toList();
     }

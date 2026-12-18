@@ -2,7 +2,6 @@ package com.rojas.library.sales.domain;
 
 import com.rojas.library.sales.domain.cart.Cart;
 import com.rojas.library.sales.domain.cart.CartItem;
-import lombok.Getter;
 
 import java.math.BigDecimal;
 import java.time.Instant;
@@ -10,7 +9,6 @@ import java.util.Currency;
 import java.util.Set;
 import java.util.UUID;
 
-@Getter
 public final class Sale {
     private final UUID id;
     private final UUID userId;
@@ -59,7 +57,7 @@ public final class Sale {
                 currency,
                 Instant.now(),
                 SaleStatus.PENDING,
-                null
+                "NOT_ID"
         );
     }
 
@@ -73,5 +71,37 @@ public final class Sale {
 
     public void markAsFailed() {
         this.status = SaleStatus.FAILED;
+    }
+
+    public UUID getId() {
+        return id;
+    }
+
+    public UUID getUserId() {
+        return userId;
+    }
+
+    public Set<CartItem> getItems() {
+        return items;
+    }
+
+    public BigDecimal getTotal() {
+        return total;
+    }
+
+    public Currency getCurrency() {
+        return currency;
+    }
+
+    public Instant getTimestamp() {
+        return timestamp;
+    }
+
+    public SaleStatus getStatus() {
+        return status;
+    }
+
+    public String getExternalTransactionId() {
+        return externalTransactionId;
     }
 }
